@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>En Memoria de Santos Giovanny Castro Aldaba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.showPortraitFallback = function(img) {
+      img.style.display = 'none';
+      const fallback = document.getElementById('portrait-fallback');
+      if (fallback) fallback.style.display = 'flex';
+    };
+  </script>
+  <style>
+    :root {
+      --gold: #f6d38b;
+      --gold-soft: rgba(246, 211, 139, 0.35);
+      --sky-top: #0f1b38;
+      --sky-mid: #284272;
+      --sky-glow: #d49f83;
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --text-main: #fffaf2;
+      --text-muted: rgba(255, 248, 236, 0.8);
+      --earth-dark: #1f1b18;
+      --earth-mid: #3a3027;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, #5a6d91 60%, var(--sky-glow) 78%, var(--earth-mid) 92%, var(--earth-dark) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo del cielo con estrellas */
+    #stars-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Nubes suaves */
+    .cloud {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 246, 235, 0.28) 0%, rgba(255, 246, 235, 0) 70%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 1;
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(-15vw); }
+      to { transform: translateX(115vw); }
+    }
+
+    /* Contenedor principal del Cielo */
+    .heaven-hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 64px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .heaven-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .portrait-halo {
+  position: relative;
+  width: min(320px, 84vw);
+  aspect-ratio: 3 / 4;
+  border-radius: 36px;
+  padding: 8px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.85), var(--gold), rgba(255,255,255,0.4));
+  box-shadow: 0 0 45px rgba(246, 211, 139, 0.55), 0 0 90px rgba(255, 232, 185, 0.35);
+  margin-bottom: 24px;
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .portrait-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #284272, #0f1b38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+    #portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      color: var(--gold);
+      background: radial-gradient(circle, #2a3c63, #131b30);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .hero-dates {
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero-quote {
+      max-width: 640px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .light-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 139, 0.7);
+      background: rgba(246, 211, 139, 0.18);
+      color: #fffaf0;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+
+    .light-btn:hover {
+      background: rgba(246, 211, 139, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(246, 211, 139, 0.3);
+    }
+
+    .light-count {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Luces que suben al cielo */
+    .rising-light {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--gold) 45%, transparent 100%);
+      box-shadow: 0 0 18px var(--gold);
+      pointer-events: none;
+      z-index: 50;
+      animation: riseUp 3.2s ease-out forwards;
+    }
+
+    @keyframes riseUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-85vh) scale(0.3); }
+    }
+
+    /* Luces que se quedan encendidas en el cielo */
+    .lit-candle-star {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe6 0%, #f6d38b 50%, rgba(246, 211, 139, 0) 100%);
+      box-shadow: 0 0 12px 3px rgba(246, 211, 139, 0.75);
+      pointer-events: none;
+      z-index: 1;
+      animation: candleGlow 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes candleGlow {
+      0% { opacity: 0.55; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.35); }
+    }
+
+    /* Navegación por secciones */
+    .filter-nav {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 20px 26px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      color: #1f1b18;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Área de burbujas / cuadrícula */
+    .memories-wrapper {
+      position: relative;
+      z-index: 4;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+      min-height: 280px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      max-width: 540px;
+      margin: 20px auto;
+    }
+
+    .empty-state h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Vista aleatoria de burbujas flotando */
+    .bubbles-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 26px;
+      padding: 16px 0;
+    }
+
+    .bubble-card {
+      width: 240px;
+      min-height: 240px;
+      border-radius: 50%;
+      padding: 24px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22), inset 0 0 22px rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: bobBubble var(--bob-dur, 7s) ease-in-out infinite alternate;
+      animation-delay: var(--bob-delay, 0s);
+    }
+
+    @keyframes bobBubble {
+      0% { transform: translateY(0px) rotate(-0.8deg); }
+      100% { transform: translateY(-14px) rotate(0.8deg); }
+    }
+
+    .bubble-card:hover {
+      animation-play-state: paused;
+      transform: scale(1.06);
+      box-shadow: 0 20px 45px rgba(246, 211, 139, 0.28);
+    }
+
+    .bubble-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .bubble-card:hover .bubble-thumb { opacity: 0.9; }
+
+    .bubble-overlay {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 23, 42, 0.48);
+      padding: 10px 14px;
+      border-radius: 16px;
+      backdrop-filter: blur(4px);
+      max-width: 92%;
+    }
+
+    .bubble-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bubble-snippet {
+      font-size: 0.86rem;
+      line-height: 1.35;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .bubble-author {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Vista cuadrícula para filtros específicos */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .grid-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .grid-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .grid-card img, .grid-card video {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-card-body {
+      padding: 18px;
+    }
+
+    .card-relation {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .btn-delete-card {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    /* Paisaje del rancho y camino de terracería */
+    .ranch-horizon {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      margin-top: -20px;
+      line-height: 0;
+    }
+
+    .ranch-horizon svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Botón flotante para compartir */
+    .fab-share {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f6d38b, #dfa65c);
+      color: #1f1b18;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .fab-share:hover { transform: scale(1.05); }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 28px 20px 90px;
+      background: var(--earth-dark);
+      color: rgba(255, 248, 236, 0.72);
+      font-size: 0.9rem;
+    }
+
+    footer strong { color: var(--gold); }
+
+    .admin-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.55);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .admin-toggle:hover, .admin-toggle.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 24, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #1b2438;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #fffaf0;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-tag {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .quick-tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .preview-box img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f6d38b, #dfa65c);
+      color: #1f1b18;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Detalle modal */
+    .detail-media img, .detail-media video, .detail-media iframe {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .detail-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 139, 0.5);
+      background: rgba(246, 211, 139, 0.12);
+      color: var(--gold);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .like-btn.liked {
+      background: var(--gold);
+      color: #1f1b18;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b2438;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div id="stars-container"></div>
+
+  <div class="cloud" style="width:320px;height:120px;top:8%;animation-duration:55s;"></div>
+  <div class="cloud" style="width:420px;height:150px;top:22%;animation-duration:75s;animation-delay:-20s;"></div>
+  <div class="cloud" style="width:280px;height:110px;top:40%;animation-duration:62s;animation-delay:-10s;"></div>
+
+  <!-- El Cielo -->
+  <header class="heaven-hero">
+    <p class="heaven-eyebrow">Por siempre en nuestros corazones</p>
+    <div class="portrait-halo">
+      <div class="portrait-inner">
+        <img src="giovanny.jpg" alt="Santos Giovanny Castro Aldaba" onerror="showPortraitFallback(this)" />
+        <div id="portrait-fallback">G</div>
+      </div>
+    </div>
+    <h1 class="hero-name">Santos Giovanny Castro Aldaba</h1>
+    <p class="hero-dates">23 de abril de 2009 — 18 de diciembre de 2026</p>
+    <p class="hero-quote">“Hoy recorres caminos infinitos entre las nubes, con el viento a favor y el recuerdo de tu sonrisa siempre vivo en el rancho.”</p>
+    <button class="light-btn" id="light-candle-btn">✨ Encender una luz para Giovanny</button>
+    <p class="light-count"><span id="light-total">0</span> luces brillan hoy en su memoria</p>
+  </header>
+
+  <!-- Filtros de secciones -->
+  <nav class="filter-nav">
+    <button class="filter-btn active" data-filter="all">Todo</button>
+    <button class="filter-btn" data-filter="photos">Galería</button>
+    <button class="filter-btn" data-filter="stories">Muro del Recuerdo</button>
+    <button class="filter-btn" data-filter="videos">Vive Momentos</button>
+  </nav>
+
+  <!-- Contenedor dinámico de recuerdos -->
+  <main class="memories-wrapper" id="memories-container">
+    <div class="empty-state">
+      <h3>Cargando recuerdos...</h3>
+      <p>Conectando con el cielo de recuerdos de Giovanny.</p>
+    </div>
+  </main>
+
+  <!-- Paisaje de rancho y camino de terracería -->
+  <div class="ranch-horizon">
+    <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,140 Q260,70 520,130 T1080,105 T1440,135 L1440,220 L0,220 Z" fill="#4f4034" opacity="0.65" />
+      <path d="M0,165 Q300,115 620,160 T1200,138 T1440,158 L1440,220 L0,220 Z" fill="#322820" />
+      <!-- Camino de terracería hacia el horizonte -->
+      <path d="M685,150 Q720,150 755,150 L960,220 L480,220 Z" fill="#7c634d" opacity="0.85" />
+      <path d="M715,150 L725,150 L750,220 L690,220 Z" fill="#b89879" opacity="0.4" />
+      <!-- Silueta de cerca del rancho -->
+      <g stroke="#1f1b18" stroke-width="4" opacity="0.75">
+        <line x1="120" y1="150" x2="120" y2="195" />
+        <line x1="190" y1="145" x2="190" y2="190" />
+        <line x1="260" y1="152" x2="260" y2="197" />
+        <line x1="115" y1="162" x2="268" y2="160" stroke-width="2" />
+        <line x1="115" y1="176" x2="268" y2="174" stroke-width="2" />
+      </g>
+      <path d="M0,185 Q380,175 720,190 T1440,182 L1440,220 L0,220 Z" fill="#1f1b18" />
+    </svg>
+  </div>
+
+  <footer>
+    <p>En memoria eterna de <strong>Santos Giovanny Castro Aldaba</strong></p>
+    <p style="margin-top:6px;">Creada por su primo <strong>Neyzer Aldaba</strong></p>
+    <button class="admin-toggle" id="admin-toggle-btn">🔒 Admin</button>
+  </footer>
+
+  <!-- Botón flotante para compartir -->
+  <button class="fab-share" onclick="openShareModal()">＋ Compartir un recuerdo</button>
+
+  <!-- Modal: Compartir recuerdo -->
+  <div class="modal-backdrop" id="share-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeShareModal()">×</button>
+      <h2 class="modal-title">Compartir un recuerdo</h2>
+      <p class="modal-subtitle">Puedes subir solo una foto, solo un video, solo una anécdota o combinarlos.</p>
+      <form id="share-form">
+        <div class="form-group">
+          <label for="input-author">Tu nombre *</label>
+          <input type="text" id="input-author" class="form-control" placeholder="Ej. María López" required />
+        </div>
+        <div class="form-group">
+          <label for="input-relation">¿Qué eras para Giovanny? *</label>
+          <input type="text" id="input-relation" class="form-control" placeholder="Escribe libremente (ej. Su tía, Amigo del rancho, Prima...)" required />
+          <div class="quick-tags">
+            <button type="button" class="quick-tag" onclick="fillRelation('Madre')">Madre</button>
+            <button type="button" class="quick-tag" onclick="fillRelation('Padre')">Padre</button>
+            <button type="button" class="quick-tag" onclick="fillRelation('Hermana')">Hermana</button>
+            <button type="button" class="quick-tag" onclick="fillRelation('Hermano')">Hermano</button>
+            <button type="button" class="quick-tag" onclick="fillRelation('Abuelo/a')">Abuelo/a</button>
+            <button type="button" class="quick-tag" onclick="fillRelation('Primo/a')">Primo/a</button>
+            <button type="button" class="quick-tag" onclick="fillRelation('Amigo/a')">Amigo/a</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="input-text">Tu anécdota o mensaje (opcional)</label>
+          <textarea id="input-text" class="form-control" rows="4" placeholder="Cuéntanos un momento bonito, una broma o algo que quieras decirle..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="input-photo">Subir una foto (opcional)</label>
+          <input type="file" id="input-photo" class="form-control" accept="image/*" />
+          <div class="preview-box" id="photo-preview-box">
+            <img id="photo-preview-img" src="" alt="Vista previa" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="input-video-file">Subir un video corto (opcional)</label>
+          <input type="file" id="input-video-file" class="form-control" accept="video/*" />
+        </div>
+        <div class="form-group">
+          <label for="input-video-url">O pega un enlace de YouTube (opcional)</label>
+          <input type="url" id="input-video-url" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <button type="submit" class="submit-btn" id="submit-memory-btn">Publicar en el cielo de recuerdos</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Ver detalle -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeDetailModal()">×</button>
+      <div class="detail-media" id="detail-media"></div>
+      <span class="card-relation" id="detail-relation"></span>
+      <h2 class="modal-title" id="detail-author" style="margin-bottom:10px;"></h2>
+      <p class="detail-text" id="detail-text"></p>
+      <div class="detail-actions">
+        <button class="like-btn" id="detail-like-btn">❤️ Me conmueve (<span id="detail-like-count">0</span>)</button>
+        <button class="btn-delete-card" id="detail-delete-btn" style="position:static;display:none;">🗑️ Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Inicio de sesión Admin -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-box" style="max-width:420px;">
+      <button class="modal-close" onclick="closeAdminModal()">×</button>
+      <h2 class="modal-title">Modo Moderador</h2>
+      <p class="modal-subtitle">Solo tú puedes eliminar recuerdos inapropiados.</p>
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-email">Correo de administrador</label>
+          <input type="email" id="admin-email" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Contraseña</label>
+          <input type="password" id="admin-password" class="form-control" required />
+        </div>
+        <button type="submit" class="submit-btn">Iniciar sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =====================================================
+    // CONFIGURACIÓN DE SUPABASE
+    // Pega aquí tu Publishable key (sb_publishable_...)
+    // =====================================================
+    const SUPABASE_URL = 'https://ytfypcdfafbpqddcgnhu.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_uUpUV-w0CyjcNcS79xHTRA_2W8ZhV6Y';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let memories = [];
+    let currentFilter = 'all';
+    let isAdmin = false;
+    let activeDetailId = null;
+    const likedIds = new Set(JSON.parse(localStorage.getItem('giovanny_likes') || '[]'));
+
+    // Generar estrellas
+    const starsContainer = document.getElementById('stars-container');
+    for (let i = 0; i < 65; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 68 + '%';
+      s.style.setProperty('--dur', (Math.random() * 4 + 2.5) + 's');
+      starsContainer.appendChild(s);
+    }
+
+    // Dibuja luces doradas fijas en el cielo
+    function addLitStarToSky() {
+      const star = document.createElement('div');
+      star.className = 'lit-candle-star';
+      star.style.left = (Math.random() * 94 + 3) + '%';
+      star.style.top = (Math.random() * 52 + 4) + '%';
+      star.style.animationDelay = (Math.random() * 3) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    function renderSkyLights(count) {
+      starsContainer.querySelectorAll('.lit-candle-star').forEach(el => el.remove());
+      const visibleCount = Math.min(count, 120);
+      for (let i = 0; i < visibleCount; i++) {
+        addLitStarToSky();
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    function getYouTubeEmbed(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    // Cargar recuerdos y luces desde Supabase
+    async function loadInitialData() {
+      const { data: lucesData } = await supabaseClient
+        .from('luces')
+        .select('total')
+        .eq('id', 1)
+        .single();
+      if (lucesData) {
+        const total = Number(lucesData.total) || 0;
+        document.getElementById('light-total').textContent = total;
+        renderSkyLights(total);
+      }
+
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+      if (sessionData && sessionData.session) {
+        isAdmin = true;
+        updateAdminUI();
+      }
+
+      await fetchMemories();
+    }
+
+    async function fetchMemories() {
+      const { data, error } = await supabaseClient
+        .from('recuerdos')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        document.getElementById('memories-container').innerHTML = `
+          <div class="empty-state">
+            <h3>Falta conectar la clave pública</h3>
+            <p>Asegúrate de pegar tu <strong>Publishable key</strong> en <code>SUPABASE_ANON_KEY</code> dentro de <code>index.html</code>.</p>
+          </div>`;
+        return;
+      }
+      memories = data || [];
+      renderMemories();
+    }
+
+    function renderMemories() {
+      const container = document.getElementById('memories-container');
+      let filtered = [...memories];
+
+      if (currentFilter === 'photos') {
+        filtered = filtered.filter(m => Boolean(m.photo_url));
+      } else if (currentFilter === 'stories') {
+        filtered = filtered.filter(m => m.text && m.text.trim().length > 0);
+      } else if (currentFilter === 'videos') {
+        filtered = filtered.filter(m => Boolean(m.video_url));
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Aún no hay recuerdos aquí</h3>
+            <p>Sé la primera persona en compartir una foto, video o anécdota en honor a Giovanny usando el botón <strong>“＋ Compartir un recuerdo”</strong>.</p>
+          </div>`;
+        return;
+      }
+
+      if (currentFilter === 'all') {
+        // Mezcla aleatoria en burbujas flotando
+        const shuffled = filtered.sort(() => Math.random() - 0.5);
+        container.innerHTML = `<div class="bubbles-stage">${shuffled.map((m, idx) => {
+          const dur = (6 + (idx % 5)).toFixed(1);
+          const delay = -(idx * 0.9).toFixed(1);
+          const typeLabel = m.video_url ? '🎬 Video' : (m.photo_url ? '📸 Foto' : '💌 Recuerdo');
+          const bg = m.photo_url ? `<img class="bubble-thumb" src="${m.photo_url}" alt="Recuerdo de ${escapeHtml(m.author)}" />` : '';
+          const snippet = m.text ? escapeHtml(m.text) : (m.video_url ? 'Haz clic para ver este video' : 'Haz clic para ver esta foto');
+          return `
+            <div class="bubble-card" style="--bob-dur:${dur}s;--bob-delay:${delay}s;" onclick="openDetailModal('${m.id}')">
+              ${bg}
+              <div class="bubble-overlay">
+                <div class="bubble-tag">${typeLabel}</div>
+                <div class="bubble-snippet">${snippet}</div>
+                <div class="bubble-author">${escapeHtml(m.author)} · ${escapeHtml(m.relation)}</div>
+              </div>
+              ${isAdmin ? `<button class="btn-delete-card" onclick="event.stopPropagation();deleteMemory('${m.id}')">✕</button>` : ''}
+            </div>`;
+        }).join('')}</div>`;
+      } else {
+        container.innerHTML = `<div class="cards-grid">${filtered.map(m => {
+          let mediaHtml = '';
+          if (m.photo_url) {
+            mediaHtml = `<img src="${m.photo_url}" alt="Foto compartida por ${escapeHtml(m.author)}" />`;
+          } else if (m.video_url) {
+            const yt = getYouTubeEmbed(m.video_url);
+            if (yt) {
+              mediaHtml = `<iframe src="${yt}" style="width:100%;height:220px;border:0;" allowfullscreen></iframe>`;
+            } else {
+              mediaHtml = `<video src="${m.video_url}" controls></video>`;
+            }
+          }
+          return `
+            <article class="grid-card" onclick="openDetailModal('${m.id}')">
+              ${isAdmin ? `<button class="btn-delete-card" onclick="event.stopPropagation();deleteMemory('${m.id}')">🗑️ Eliminar</button>` : ''}
+              ${mediaHtml}
+              <div class="grid-card-body">
+                <span class="card-relation">${escapeHtml(m.relation)}</span>
+                ${m.text ? `<p class="card-text">${escapeHtml(m.text)}</p>` : ''}
+                <div class="card-footer">
+                  <span>Por <strong>${escapeHtml(m.author)}</strong></span>
+                  <span>❤️ ${m.likes || 0}</span>
+                </div>
+              </div>
+            </article>`;
+        }).join('')}</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, s => ({
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+      }[s]));
+    }
+
+    // Filtros
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderMemories();
+      });
+    });
+
+    // Encender una luz y dejarla brillando en el cielo
+    document.getElementById('light-candle-btn').addEventListener('click', async (e) => {
+      const rect = e.target.getBoundingClientRect();
+      for (let i = 0; i < 6; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'rising-light';
+        dot.style.left = (rect.left + Math.random() * rect.width) + 'px';
+        dot.style.top = rect.top + 'px';
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 3300);
+      }
+      const { data } = await supabaseClient.rpc('encender_luz');
+      if (typeof data === 'number') {
+        document.getElementById('light-total').textContent = data;
+        addLitStarToSky();
+      }
+      showToast('✨ Tu luz quedó encendida en el cielo por Giovanny');
+    });
+
+    // Modal compartir
+    function openShareModal() {
+      document.getElementById('share-modal').classList.add('open');
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.remove('open');
+    }
+
+    function fillRelation(val) {
+      document.getElementById('input-relation').value = val;
+    }
+
+    document.getElementById('input-photo').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      const box = document.getElementById('photo-preview-box');
+      const img = document.getElementById('photo-preview-img');
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    });
+
+    async function uploadFile(file) {
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${cleanName}`;
+      const { error } = await supabaseClient.storage.from('archivos').upload(path, file);
+      if (error) throw error;
+      const { data } = supabaseClient.storage.from('archivos').getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    document.getElementById('share-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const author = document.getElementById('input-author').value.trim();
+      const relation = document.getElementById('input-relation').value.trim();
+      const text = document.getElementById('input-text').value.trim();
+      const photoFile = document.getElementById('input-photo').files[0];
+      const videoFile = document.getElementById('input-video-file').files[0];
+      const ytUrl = document.getElementById('input-video-url').value.trim();
+
+      if (!text && !photoFile && !videoFile && !ytUrl) {
+        showToast('Agrega al menos una foto, un video o una anécdota.');
+        return;
+      }
+
+      const btn = document.getElementById('submit-memory-btn');
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+
+      try {
+        let photo_url = null;
+        let video_url = null;
+        if (photoFile) photo_url = await uploadFile(photoFile);
+        if (videoFile) {
+          video_url = await uploadFile(videoFile);
+        } else if (ytUrl) {
+          video_url = ytUrl;
+        }
+
+        const { error } = await supabaseClient.from('recuerdos').insert([{
+          author, relation, text, photo_url, video_url, likes: 1
+        }]);
+        if (error) throw error;
+
+        e.target.reset();
+        document.getElementById('photo-preview-box').style.display = 'none';
+        closeShareModal();
+        showToast('💛 Gracias por compartir tu recuerdo con Giovanny');
+        await fetchMemories();
+      } catch (err) {
+        showToast('Hubo un error al publicar. Revisa tu conexión.');
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar en el cielo de recuerdos';
+      }
+    });
+
+    // Modal detalle
+    function openDetailModal(id) {
+      const m = memories.find(item => item.id === id);
+      if (!m) return;
+      activeDetailId = id;
+
+      const media = document.getElementById('detail-media');
+      media.innerHTML = '';
+      if (m.photo_url) {
+        media.innerHTML += `<img src="${m.photo_url}" alt="Foto de ${escapeHtml(m.author)}" />`;
+      }
+      if (m.video_url) {
+        const yt = getYouTubeEmbed(m.video_url);
+        if (yt) {
+          media.innerHTML += `<iframe src="${yt}" style="height:315px;border:0;" allowfullscreen></iframe>`;
+        } else {
+          media.innerHTML += `<video src="${m.video_url}" controls></video>`;
+        }
+      }
+
+      document.getElementById('detail-relation').textContent = m.relation;
+      document.getElementById('detail-author').textContent = m.author;
+      document.getElementById('detail-text').textContent = m.text || '';
+      document.getElementById('detail-like-count').textContent = m.likes || 0;
+
+      const likeBtn = document.getElementById('detail-like-btn');
+      likeBtn.classList.toggle('liked', likedIds.has(id));
+
+      const delBtn = document.getElementById('detail-delete-btn');
+      delBtn.style.display = isAdmin ? 'inline-block' : 'none';
+      delBtn.onclick = () => deleteMemory(id);
+
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.remove('open');
+      document.getElementById('detail-media').innerHTML = '';
+      activeDetailId = null;
+    }
+
+    document.getElementById('detail-like-btn').addEventListener('click', async () => {
+      if (!activeDetailId) return;
+      const already = likedIds.has(activeDetailId);
+      const delta = already ? -1 : 1;
+      const { data } = await supabaseClient.rpc('toggle_like', {
+        recuerdo_id: activeDetailId, delta
+      });
+      if (typeof data === 'number') {
+        if (already) likedIds.delete(activeDetailId);
+        else likedIds.add(activeDetailId);
+        localStorage.setItem('giovanny_likes', JSON.stringify([...likedIds]));
+        const m = memories.find(item => item.id === activeDetailId);
+        if (m) m.likes = data;
+        document.getElementById('detail-like-count').textContent = data;
+        document.getElementById('detail-like-btn').classList.toggle('liked', !already);
+        renderMemories();
+      }
+    });
+
+    // Moderación Admin
+    function updateAdminUI() {
+      const btn = document.getElementById('admin-toggle-btn');
+      if (isAdmin) {
+        btn.textContent = '🔓 Salir de Admin';
+        btn.classList.add('active');
+      } else {
+        btn.textContent = '🔒 Admin';
+        btn.classList.remove('active');
+      }
+    }
+
+    document.getElementById('admin-toggle-btn').addEventListener('click', async () => {
+      if (isAdmin) {
+        await supabaseClient.auth.signOut();
+        isAdmin = false;
+        updateAdminUI();
+        renderMemories();
+        showToast('Sesión de administrador cerrada');
+      } else {
+        document.getElementById('admin-modal').classList.add('open');
+      }
+    });
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.remove('open');
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        showToast('Correo o contraseña incorrectos');
+        return;
+      }
+      isAdmin = true;
+      updateAdminUI();
+      closeAdminModal();
+      renderMemories();
+      showToast('Modo Moderador activado');
+    });
+
+    async function deleteMemory(id) {
+      if (!isAdmin) return;
+      if (!confirm('¿Seguro que deseas eliminar este recuerdo de forma permanente?')) return;
+      const { error } = await supabaseClient.from('recuerdos').delete().eq('id', id);
+      if (error) {
+        showToast('No se pudo eliminar el recuerdo');
+        return;
+      }
+      closeDetailModal();
+      showToast('Recuerdo eliminado');
+      await fetchMemories();
+    }
+
+    // Iniciar
+    loadInitialData();
+  </script>
+</body>
+</html>
