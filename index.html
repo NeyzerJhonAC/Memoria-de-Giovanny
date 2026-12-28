@@ -82,7 +82,7 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 64px 20px 28px;
+      padding: 64px 20px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -188,15 +188,55 @@
       transition: all 0.25s ease;
     }
 
-    .light-btn:hover {
+    .light-btn:hover:not(:disabled) {
       background: rgba(246, 211, 139, 0.35);
       transform: translateY(-2px);
       box-shadow: 0 8px 25px rgba(246, 211, 139, 0.3);
     }
 
+    .light-btn:disabled {
+      opacity: 0.82;
+      cursor: default;
+      background: rgba(246, 211, 139, 0.24);
+    }
+
     .light-count {
       margin-top: 10px;
       font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tribute-intro {
+      position: relative;
+      z-index: 4;
+      max-width: 780px;
+      margin: 0 auto 24px;
+      padding: 24px 28px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(246, 211, 139, 0.35);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    .tribute-intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .tribute-intro p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .tribute-intro p:last-child {
+      margin-bottom: 0;
       color: var(--text-muted);
     }
 
@@ -513,6 +553,12 @@
 
     footer strong { color: var(--gold); }
 
+    .footer-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: rgba(255, 248, 236, 0.52);
+    }
+
     .admin-toggle {
       display: inline-flex;
       align-items: center;
@@ -739,6 +785,16 @@
     <p class="light-count"><span id="light-total">0</span> luces brillan hoy en su memoria</p>
   </header>
 
+  <section class="tribute-intro" aria-label="Introducción al memorial">
+    <h2>Un rincón para guardar a Giovanny</h2>
+    <p>
+      Este espacio nació para honrar la vida de <strong>Santos Giovanny Castro Aldaba</strong> y reunir todo lo que nos dejó: Giovanny siempre vivirá en nuestros corazones, en cada vuelta por el rancho, en el eco de su risa y en el cariño de quienes lo acompañamos.
+    </p>
+    <p>
+      Siéntete libre de agregar todas las fotos que quieras y tengas con Giovanny, comparte tus videos, tus anécdotas o alguna cosa graciosa que te haya dicho —todos sabemos lo gracioso que era, y las ocurrencias que solo él decía merecen seguir acompañándonos.
+    </p>
+  </section>
+
   <nav class="filter-nav">
     <button type="button" class="filter-btn active" data-filter="all">Todo</button>
     <button type="button" class="filter-btn" data-filter="photos">Galería</button>
@@ -773,6 +829,7 @@
   <footer>
     <p>En memoria eterna de <strong>Santos Giovanny Castro Aldaba</strong></p>
     <p style="margin-top:6px;">Creada por su primo <strong>Neyzer Aldaba</strong></p>
+    <p class="footer-note">El conteo de luces limita a 1 encendido por dispositivo y no equivale a una estadística oficial de visitas.</p>
     <button type="button" class="admin-toggle" id="admin-toggle-btn">🔒 Admin</button>
   </footer>
 
@@ -866,6 +923,7 @@
     // =====================================================
     const SUPABASE_URL = 'https://ytfypcdfafbpqddcgnhu.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_uUpUV-w0CyjcNcS79xHTRA_2W8ZhV6Y';
+    const LIGHT_KEY = 'giovanny_lit_candle_v1';
 
     const supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -905,6 +963,16 @@
       for (let i = 0; i < visibleCount; i++) addLitStarToSky();
     }
 
+    function syncLightButtonState() {
+      const btn = document.getElementById('light-candle-btn');
+      if (!btn) return;
+      const alreadyLit = localStorage.getItem(LIGHT_KEY) === '1';
+      btn.disabled = alreadyLit;
+      btn.textContent = alreadyLit
+        ? '✨ Ya encendiste tu luz por Giovanny'
+        : '✨ Encender una luz para Giovanny';
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -919,15 +987,15 @@
       return match ? `https://www.youtube.com/embed/${match[1]}` : null;
     }
 
-       function escapeHtml(str) {
+    function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/[&<>"']/g, function (ch) {
         switch (ch) {
-          case '&': return '&amp;';
-          case '<': return '&lt;';
-          case '>': return '&gt;';
-          case '"': return '&quot;';
-          case "'": return '&#39;';
+          case '&': return '&';
+          case '<': return '<';
+          case '>': return '>';
+          case '"': return '"';
+          case "'": return ''';
           default: return ch;
         }
       });
@@ -942,6 +1010,8 @@
     }
 
     async function loadInitialData() {
+      syncLightButtonState();
+
       if (!supabaseClient) {
         document.getElementById('memories-container').innerHTML = `
           <div class="empty-state">
@@ -969,6 +1039,7 @@
       }
 
       await fetchMemories();
+      syncLightButtonState();
     }
 
     async function fetchMemories() {
@@ -1074,7 +1145,13 @@
     });
 
     document.getElementById('light-candle-btn').addEventListener('click', async (e) => {
+      if (localStorage.getItem(LIGHT_KEY) === '1') {
+        showToast('Ya encendiste tu luz en este dispositivo.');
+        syncLightButtonState();
+        return;
+      }
       if (!ensureSupabaseReady()) return;
+
       const rect = e.target.getBoundingClientRect();
       for (let i = 0; i < 6; i++) {
         const dot = document.createElement('div');
@@ -1084,11 +1161,14 @@
         document.body.appendChild(dot);
         setTimeout(() => dot.remove(), 3300);
       }
+
       const { data, error } = await supabaseClient.rpc('encender_luz');
       if (error) {
         showToast('No se pudo encender la luz: ' + (error.message || 'revisa Supabase'));
         return;
       }
+      localStorage.setItem(LIGHT_KEY, '1');
+      syncLightButtonState();
       if (typeof data === 'number') {
         document.getElementById('light-total').textContent = data;
         addLitStarToSky();
