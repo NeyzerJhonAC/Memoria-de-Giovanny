@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>En Memoria de Santos Giovanny Castro Aldaba</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +42,6 @@
       position: relative;
     }
 
-    /* Fondo del cielo con estrellas */
     #stars-container {
       position: fixed;
       inset: 0;
@@ -63,7 +63,6 @@
       100% { opacity: 1; transform: scale(1.25); }
     }
 
-    /* Nubes suaves */
     .cloud {
       position: absolute;
       border-radius: 50%;
@@ -79,7 +78,6 @@
       to { transform: translateX(115vw); }
     }
 
-    /* Contenedor principal del Cielo */
     .heaven-hero {
       position: relative;
       z-index: 2;
@@ -101,16 +99,16 @@
     }
 
     .portrait-halo {
-  position: relative;
-  width: min(320px, 84vw);
-  aspect-ratio: 3 / 4;
-  border-radius: 36px;
-  padding: 8px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.85), var(--gold), rgba(255,255,255,0.4));
-  box-shadow: 0 0 45px rgba(246, 211, 139, 0.55), 0 0 90px rgba(255, 232, 185, 0.35);
-  margin-bottom: 24px;
-  animation: floatGentle 6s ease-in-out infinite;
-}
+      position: relative;
+      width: min(320px, 84vw);
+      aspect-ratio: 3 / 4;
+      border-radius: 36px;
+      padding: 8px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), var(--gold), rgba(255,255,255,0.4));
+      box-shadow: 0 0 45px rgba(246, 211, 139, 0.55), 0 0 90px rgba(255, 232, 185, 0.35);
+      margin-bottom: 24px;
+      animation: floatGentle 6s ease-in-out infinite;
+    }
 
     @keyframes floatGentle {
       0%, 100% { transform: translateY(0); }
@@ -118,22 +116,22 @@
     }
 
     .portrait-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 30px;
-  overflow: hidden;
-  background: radial-gradient(circle at top, #284272, #0f1b38);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #284272, #0f1b38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.portrait-inner img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
 
     #portrait-fallback {
       display: none;
@@ -202,7 +200,6 @@
       color: var(--text-muted);
     }
 
-    /* Luces que suben al cielo */
     .rising-light {
       position: fixed;
       width: 10px;
@@ -220,7 +217,6 @@
       100% { opacity: 0; transform: translateY(-85vh) scale(0.3); }
     }
 
-    /* Luces que se quedan encendidas en el cielo */
     .lit-candle-star {
       position: fixed;
       width: 7px;
@@ -238,7 +234,6 @@
       100% { opacity: 1; transform: scale(1.35); }
     }
 
-    /* Navegación por secciones */
     .filter-nav {
       position: relative;
       z-index: 5;
@@ -269,7 +264,6 @@
       font-weight: 700;
     }
 
-    /* Área de burbujas / cuadrícula */
     .memories-wrapper {
       position: relative;
       z-index: 4;
@@ -303,7 +297,6 @@
       line-height: 1.5;
     }
 
-    /* Vista aleatoria de burbujas flotando */
     .bubbles-stage {
       display: flex;
       flex-wrap: wrap;
@@ -395,7 +388,6 @@
       font-weight: 600;
     }
 
-    /* Vista cuadrícula para filtros específicos */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -425,9 +417,7 @@
       display: block;
     }
 
-    .grid-card-body {
-      padding: 18px;
-    }
+    .grid-card-body { padding: 18px; }
 
     .card-relation {
       display: inline-block;
@@ -473,7 +463,6 @@
       z-index: 10;
     }
 
-    /* Paisaje del rancho y camino de terracería */
     .ranch-horizon {
       position: relative;
       z-index: 3;
@@ -488,11 +477,11 @@
       display: block;
     }
 
-    /* Botón flotante para compartir */
     .fab-share {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 24px;
       z-index: 40;
       display: inline-flex;
       align-items: center;
@@ -507,16 +496,16 @@
       cursor: pointer;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease;
+      white-space: nowrap;
     }
 
-    .fab-share:hover { transform: scale(1.05); }
+    .fab-share:hover { transform: translateX(-50%) scale(1.04); }
 
-    /* Footer */
     footer {
       position: relative;
       z-index: 4;
       text-align: center;
-      padding: 28px 20px 90px;
+      padding: 28px 20px 104px;
       background: var(--earth-dark);
       color: rgba(255, 248, 236, 0.72);
       font-size: 0.9rem;
@@ -544,7 +533,6 @@
       color: var(--gold);
     }
 
-    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -620,10 +608,7 @@
       font-size: 0.92rem;
     }
 
-    .form-control:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
+    .form-control:focus { outline: none; border-color: var(--gold); }
 
     .quick-tags {
       display: flex;
@@ -642,10 +627,7 @@
       cursor: pointer;
     }
 
-    .quick-tag:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+    .quick-tag:hover { border-color: var(--gold); color: var(--gold); }
 
     .preview-box {
       margin-top: 10px;
@@ -674,12 +656,8 @@
       margin-top: 8px;
     }
 
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Detalle modal */
     .detail-media img, .detail-media video, .detail-media iframe {
       width: 100%;
       max-height: 360px;
@@ -720,10 +698,7 @@
       cursor: pointer;
     }
 
-    .like-btn.liked {
-      background: var(--gold);
-      color: #1f1b18;
-    }
+    .like-btn.liked { background: var(--gold); color: #1f1b18; }
 
     .toast {
       position: fixed;
@@ -749,7 +724,6 @@
   <div class="cloud" style="width:420px;height:150px;top:22%;animation-duration:75s;animation-delay:-20s;"></div>
   <div class="cloud" style="width:280px;height:110px;top:40%;animation-duration:62s;animation-delay:-10s;"></div>
 
-  <!-- El Cielo -->
   <header class="heaven-hero">
     <p class="heaven-eyebrow">Por siempre en nuestros corazones</p>
     <div class="portrait-halo">
@@ -761,19 +735,17 @@
     <h1 class="hero-name">Santos Giovanny Castro Aldaba</h1>
     <p class="hero-dates">23 de abril de 2009 — 18 de diciembre de 2026</p>
     <p class="hero-quote">“Hoy recorres caminos infinitos entre las nubes, con el viento a favor y el recuerdo de tu sonrisa siempre vivo en el rancho.”</p>
-    <button class="light-btn" id="light-candle-btn">✨ Encender una luz para Giovanny</button>
+    <button type="button" class="light-btn" id="light-candle-btn">✨ Encender una luz para Giovanny</button>
     <p class="light-count"><span id="light-total">0</span> luces brillan hoy en su memoria</p>
   </header>
 
-  <!-- Filtros de secciones -->
   <nav class="filter-nav">
-    <button class="filter-btn active" data-filter="all">Todo</button>
-    <button class="filter-btn" data-filter="photos">Galería</button>
-    <button class="filter-btn" data-filter="stories">Muro del Recuerdo</button>
-    <button class="filter-btn" data-filter="videos">Vive Momentos</button>
+    <button type="button" class="filter-btn active" data-filter="all">Todo</button>
+    <button type="button" class="filter-btn" data-filter="photos">Galería</button>
+    <button type="button" class="filter-btn" data-filter="stories">Muro del Recuerdo</button>
+    <button type="button" class="filter-btn" data-filter="videos">Vive Momentos</button>
   </nav>
 
-  <!-- Contenedor dinámico de recuerdos -->
   <main class="memories-wrapper" id="memories-container">
     <div class="empty-state">
       <h3>Cargando recuerdos...</h3>
@@ -781,15 +753,12 @@
     </div>
   </main>
 
-  <!-- Paisaje de rancho y camino de terracería -->
   <div class="ranch-horizon">
     <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
       <path d="M0,140 Q260,70 520,130 T1080,105 T1440,135 L1440,220 L0,220 Z" fill="#4f4034" opacity="0.65" />
       <path d="M0,165 Q300,115 620,160 T1200,138 T1440,158 L1440,220 L0,220 Z" fill="#322820" />
-      <!-- Camino de terracería hacia el horizonte -->
       <path d="M685,150 Q720,150 755,150 L960,220 L480,220 Z" fill="#7c634d" opacity="0.85" />
       <path d="M715,150 L725,150 L750,220 L690,220 Z" fill="#b89879" opacity="0.4" />
-      <!-- Silueta de cerca del rancho -->
       <g stroke="#1f1b18" stroke-width="4" opacity="0.75">
         <line x1="120" y1="150" x2="120" y2="195" />
         <line x1="190" y1="145" x2="190" y2="190" />
@@ -804,16 +773,14 @@
   <footer>
     <p>En memoria eterna de <strong>Santos Giovanny Castro Aldaba</strong></p>
     <p style="margin-top:6px;">Creada por su primo <strong>Neyzer Aldaba</strong></p>
-    <button class="admin-toggle" id="admin-toggle-btn">🔒 Admin</button>
+    <button type="button" class="admin-toggle" id="admin-toggle-btn">🔒 Admin</button>
   </footer>
 
-  <!-- Botón flotante para compartir -->
-  <button class="fab-share" onclick="openShareModal()">＋ Compartir un recuerdo</button>
+  <button type="button" class="fab-share" id="fab-share-btn">＋ Compartir un recuerdo</button>
 
-  <!-- Modal: Compartir recuerdo -->
   <div class="modal-backdrop" id="share-modal">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeShareModal()">×</button>
+      <button type="button" class="modal-close" id="close-share-btn">×</button>
       <h2 class="modal-title">Compartir un recuerdo</h2>
       <p class="modal-subtitle">Puedes subir solo una foto, solo un video, solo una anécdota o combinarlos.</p>
       <form id="share-form">
@@ -825,13 +792,13 @@
           <label for="input-relation">¿Qué eras para Giovanny? *</label>
           <input type="text" id="input-relation" class="form-control" placeholder="Escribe libremente (ej. Su tía, Amigo del rancho, Prima...)" required />
           <div class="quick-tags">
-            <button type="button" class="quick-tag" onclick="fillRelation('Madre')">Madre</button>
-            <button type="button" class="quick-tag" onclick="fillRelation('Padre')">Padre</button>
-            <button type="button" class="quick-tag" onclick="fillRelation('Hermana')">Hermana</button>
-            <button type="button" class="quick-tag" onclick="fillRelation('Hermano')">Hermano</button>
-            <button type="button" class="quick-tag" onclick="fillRelation('Abuelo/a')">Abuelo/a</button>
-            <button type="button" class="quick-tag" onclick="fillRelation('Primo/a')">Primo/a</button>
-            <button type="button" class="quick-tag" onclick="fillRelation('Amigo/a')">Amigo/a</button>
+            <button type="button" class="quick-tag" data-rel="Madre">Madre</button>
+            <button type="button" class="quick-tag" data-rel="Padre">Padre</button>
+            <button type="button" class="quick-tag" data-rel="Hermana">Hermana</button>
+            <button type="button" class="quick-tag" data-rel="Hermano">Hermano</button>
+            <button type="button" class="quick-tag" data-rel="Abuelo/a">Abuelo/a</button>
+            <button type="button" class="quick-tag" data-rel="Primo/a">Primo/a</button>
+            <button type="button" class="quick-tag" data-rel="Amigo/a">Amigo/a</button>
           </div>
         </div>
         <div class="form-group">
@@ -858,25 +825,23 @@
     </div>
   </div>
 
-  <!-- Modal: Ver detalle -->
   <div class="modal-backdrop" id="detail-modal">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeDetailModal()">×</button>
+      <button type="button" class="modal-close" id="close-detail-btn">×</button>
       <div class="detail-media" id="detail-media"></div>
       <span class="card-relation" id="detail-relation"></span>
       <h2 class="modal-title" id="detail-author" style="margin-bottom:10px;"></h2>
       <p class="detail-text" id="detail-text"></p>
       <div class="detail-actions">
-        <button class="like-btn" id="detail-like-btn">❤️ Me conmueve (<span id="detail-like-count">0</span>)</button>
-        <button class="btn-delete-card" id="detail-delete-btn" style="position:static;display:none;">🗑️ Eliminar</button>
+        <button type="button" class="like-btn" id="detail-like-btn">❤️ Me conmueve (<span id="detail-like-count">0</span>)</button>
+        <button type="button" class="btn-delete-card" id="detail-delete-btn" style="position:static;display:none;">🗑️ Eliminar</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Inicio de sesión Admin -->
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box" style="max-width:420px;">
-      <button class="modal-close" onclick="closeAdminModal()">×</button>
+      <button type="button" class="modal-close" id="close-admin-btn">×</button>
       <h2 class="modal-title">Modo Moderador</h2>
       <p class="modal-subtitle">Solo tú puedes eliminar recuerdos inapropiados.</p>
       <form id="admin-login-form">
@@ -898,12 +863,13 @@
   <script>
     // =====================================================
     // CONFIGURACIÓN DE SUPABASE
-    // Pega aquí tu Publishable key (sb_publishable_...)
     // =====================================================
     const SUPABASE_URL = 'https://ytfypcdfafbpqddcgnhu.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_uUpUV-w0CyjcNcS79xHTRA_2W8ZhV6Y';
 
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
     let memories = [];
     let currentFilter = 'all';
@@ -911,7 +877,6 @@
     let activeDetailId = null;
     const likedIds = new Set(JSON.parse(localStorage.getItem('giovanny_likes') || '[]'));
 
-    // Generar estrellas
     const starsContainer = document.getElementById('stars-container');
     for (let i = 0; i < 65; i++) {
       const s = document.createElement('div');
@@ -925,7 +890,6 @@
       starsContainer.appendChild(s);
     }
 
-    // Dibuja luces doradas fijas en el cielo
     function addLitStarToSky() {
       const star = document.createElement('div');
       star.className = 'lit-candle-star';
@@ -938,16 +902,15 @@
     function renderSkyLights(count) {
       starsContainer.querySelectorAll('.lit-candle-star').forEach(el => el.remove());
       const visibleCount = Math.min(count, 120);
-      for (let i = 0; i < visibleCount; i++) {
-        addLitStarToSky();
-      }
+      for (let i = 0; i < visibleCount; i++) addLitStarToSky();
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 3200);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400);
     }
 
     function getYouTubeEmbed(url) {
@@ -956,8 +919,31 @@
       return match ? `https://www.youtube.com/embed/${match[1]}` : null;
     }
 
-    // Cargar recuerdos y luces desde Supabase
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, s => ({
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+      }[s]));
+    }
+
+    function ensureSupabaseReady() {
+      if (!supabaseClient) {
+        showToast('No cargó la librería de Supabase. Revisa tu conexión o bloqueadores.');
+        return false;
+      }
+      return true;
+    }
+
     async function loadInitialData() {
+      if (!supabaseClient) {
+        document.getElementById('memories-container').innerHTML = `
+          <div class="empty-state">
+            <h3>Sin conexión con Supabase</h3>
+            <p>Verifica que la librería de Supabase no esté bloqueada.</p>
+          </div>`;
+        return;
+      }
+
       const { data: lucesData } = await supabaseClient
         .from('luces')
         .select('total')
@@ -987,8 +973,8 @@
       if (error) {
         document.getElementById('memories-container').innerHTML = `
           <div class="empty-state">
-            <h3>Falta conectar la clave pública</h3>
-            <p>Asegúrate de pegar tu <strong>Publishable key</strong> en <code>SUPABASE_ANON_KEY</code> dentro de <code>index.html</code>.</p>
+            <h3>No se pudieron cargar los recuerdos</h3>
+            <p>${escapeHtml(error.message || 'Revisa tus políticas o clave de Supabase.')}</p>
           </div>`;
         return;
       }
@@ -1000,25 +986,20 @@
       const container = document.getElementById('memories-container');
       let filtered = [...memories];
 
-      if (currentFilter === 'photos') {
-        filtered = filtered.filter(m => Boolean(m.photo_url));
-      } else if (currentFilter === 'stories') {
-        filtered = filtered.filter(m => m.text && m.text.trim().length > 0);
-      } else if (currentFilter === 'videos') {
-        filtered = filtered.filter(m => Boolean(m.video_url));
-      }
+      if (currentFilter === 'photos') filtered = filtered.filter(m => Boolean(m.photo_url));
+      else if (currentFilter === 'stories') filtered = filtered.filter(m => m.text && m.text.trim().length > 0);
+      else if (currentFilter === 'videos') filtered = filtered.filter(m => Boolean(m.video_url));
 
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
             <h3>Aún no hay recuerdos aquí</h3>
-            <p>Sé la primera persona en compartir una foto, video o anécdota en honor a Giovanny usando el botón <strong>“＋ Compartir un recuerdo”</strong>.</p>
+            <p>Usa <strong>“＋ Compartir un recuerdo”</strong> para subir la primera foto, video o anécdota de Giovanny.</p>
           </div>`;
         return;
       }
 
       if (currentFilter === 'all') {
-        // Mezcla aleatoria en burbujas flotando
         const shuffled = filtered.sort(() => Math.random() - 0.5);
         container.innerHTML = `<div class="bubbles-stage">${shuffled.map((m, idx) => {
           const dur = (6 + (idx % 5)).toFixed(1);
@@ -1027,14 +1008,14 @@
           const bg = m.photo_url ? `<img class="bubble-thumb" src="${m.photo_url}" alt="Recuerdo de ${escapeHtml(m.author)}" />` : '';
           const snippet = m.text ? escapeHtml(m.text) : (m.video_url ? 'Haz clic para ver este video' : 'Haz clic para ver esta foto');
           return `
-            <div class="bubble-card" style="--bob-dur:${dur}s;--bob-delay:${delay}s;" onclick="openDetailModal('${m.id}')">
+            <div class="bubble-card" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
               ${bg}
               <div class="bubble-overlay">
                 <div class="bubble-tag">${typeLabel}</div>
                 <div class="bubble-snippet">${snippet}</div>
                 <div class="bubble-author">${escapeHtml(m.author)} · ${escapeHtml(m.relation)}</div>
               </div>
-              ${isAdmin ? `<button class="btn-delete-card" onclick="event.stopPropagation();deleteMemory('${m.id}')">✕</button>` : ''}
+              ${isAdmin ? `<button type="button" class="btn-delete-card" data-del="${m.id}">✕</button>` : ''}
             </div>`;
         }).join('')}</div>`;
       } else {
@@ -1044,15 +1025,13 @@
             mediaHtml = `<img src="${m.photo_url}" alt="Foto compartida por ${escapeHtml(m.author)}" />`;
           } else if (m.video_url) {
             const yt = getYouTubeEmbed(m.video_url);
-            if (yt) {
-              mediaHtml = `<iframe src="${yt}" style="width:100%;height:220px;border:0;" allowfullscreen></iframe>`;
-            } else {
-              mediaHtml = `<video src="${m.video_url}" controls></video>`;
-            }
+            mediaHtml = yt
+              ? `<iframe src="${yt}" style="width:100%;height:220px;border:0;" allowfullscreen></iframe>`
+              : `<video src="${m.video_url}" controls></video>`;
           }
           return `
-            <article class="grid-card" onclick="openDetailModal('${m.id}')">
-              ${isAdmin ? `<button class="btn-delete-card" onclick="event.stopPropagation();deleteMemory('${m.id}')">🗑️ Eliminar</button>` : ''}
+            <article class="grid-card" data-id="${m.id}">
+              ${isAdmin ? `<button type="button" class="btn-delete-card" data-del="${m.id}">🗑️ Eliminar</button>` : ''}
               ${mediaHtml}
               <div class="grid-card-body">
                 <span class="card-relation">${escapeHtml(m.relation)}</span>
@@ -1067,14 +1046,17 @@
       }
     }
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return str.replace(/[&<>"']/g, s => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-      }[s]));
-    }
+    document.getElementById('memories-container').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-del]');
+      if (delBtn) {
+        e.stopPropagation();
+        deleteMemory(delBtn.dataset.del);
+        return;
+      }
+      const card = e.target.closest('[data-id]');
+      if (card) openDetailModal(card.dataset.id);
+    });
 
-    // Filtros
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1084,8 +1066,8 @@
       });
     });
 
-    // Encender una luz y dejarla brillando en el cielo
     document.getElementById('light-candle-btn').addEventListener('click', async (e) => {
+      if (!ensureSupabaseReady()) return;
       const rect = e.target.getBoundingClientRect();
       for (let i = 0; i < 6; i++) {
         const dot = document.createElement('div');
@@ -1095,7 +1077,11 @@
         document.body.appendChild(dot);
         setTimeout(() => dot.remove(), 3300);
       }
-      const { data } = await supabaseClient.rpc('encender_luz');
+      const { data, error } = await supabaseClient.rpc('encender_luz');
+      if (error) {
+        showToast('No se pudo encender la luz: ' + (error.message || 'revisa Supabase'));
+        return;
+      }
       if (typeof data === 'number') {
         document.getElementById('light-total').textContent = data;
         addLitStarToSky();
@@ -1103,18 +1089,14 @@
       showToast('✨ Tu luz quedó encendida en el cielo por Giovanny');
     });
 
-    // Modal compartir
-    function openShareModal() {
-      document.getElementById('share-modal').classList.add('open');
-    }
-
-    function closeShareModal() {
-      document.getElementById('share-modal').classList.remove('open');
-    }
-
-    function fillRelation(val) {
-      document.getElementById('input-relation').value = val;
-    }
+    const shareModal = document.getElementById('share-modal');
+    document.getElementById('fab-share-btn').addEventListener('click', () => shareModal.classList.add('open'));
+    document.getElementById('close-share-btn').addEventListener('click', () => shareModal.classList.remove('open'));
+    document.querySelectorAll('.quick-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        document.getElementById('input-relation').value = tag.dataset.rel;
+      });
+    });
 
     document.getElementById('input-photo').addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -1139,6 +1121,8 @@
 
     document.getElementById('share-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!ensureSupabaseReady()) return;
+
       const author = document.getElementById('input-author').value.trim();
       const relation = document.getElementById('input-relation').value.trim();
       const text = document.getElementById('input-text').value.trim();
@@ -1159,11 +1143,8 @@
         let photo_url = null;
         let video_url = null;
         if (photoFile) photo_url = await uploadFile(photoFile);
-        if (videoFile) {
-          video_url = await uploadFile(videoFile);
-        } else if (ytUrl) {
-          video_url = ytUrl;
-        }
+        if (videoFile) video_url = await uploadFile(videoFile);
+        else if (ytUrl) video_url = ytUrl;
 
         const { error } = await supabaseClient.from('recuerdos').insert([{
           author, relation, text, photo_url, video_url, likes: 1
@@ -1172,36 +1153,31 @@
 
         e.target.reset();
         document.getElementById('photo-preview-box').style.display = 'none';
-        closeShareModal();
+        shareModal.classList.remove('open');
         showToast('💛 Gracias por compartir tu recuerdo con Giovanny');
         await fetchMemories();
       } catch (err) {
-        showToast('Hubo un error al publicar. Revisa tu conexión.');
-        console.error(err);
+        showToast('Error al publicar: ' + (err.message || 'revisa permisos de Supabase'));
       } finally {
         btn.disabled = false;
         btn.textContent = 'Publicar en el cielo de recuerdos';
       }
     });
 
-    // Modal detalle
+    const detailModal = document.getElementById('detail-modal');
     function openDetailModal(id) {
-      const m = memories.find(item => item.id === id);
+      const m = memories.find(item => String(item.id) === String(id));
       if (!m) return;
-      activeDetailId = id;
+      activeDetailId = m.id;
 
       const media = document.getElementById('detail-media');
       media.innerHTML = '';
-      if (m.photo_url) {
-        media.innerHTML += `<img src="${m.photo_url}" alt="Foto de ${escapeHtml(m.author)}" />`;
-      }
+      if (m.photo_url) media.innerHTML += `<img src="${m.photo_url}" alt="Foto de ${escapeHtml(m.author)}" />`;
       if (m.video_url) {
         const yt = getYouTubeEmbed(m.video_url);
-        if (yt) {
-          media.innerHTML += `<iframe src="${yt}" style="height:315px;border:0;" allowfullscreen></iframe>`;
-        } else {
-          media.innerHTML += `<video src="${m.video_url}" controls></video>`;
-        }
+        media.innerHTML += yt
+          ? `<iframe src="${yt}" style="height:315px;border:0;" allowfullscreen></iframe>`
+          : `<video src="${m.video_url}" controls></video>`;
       }
 
       document.getElementById('detail-relation').textContent = m.relation;
@@ -1209,29 +1185,31 @@
       document.getElementById('detail-text').textContent = m.text || '';
       document.getElementById('detail-like-count').textContent = m.likes || 0;
 
-      const likeBtn = document.getElementById('detail-like-btn');
-      likeBtn.classList.toggle('liked', likedIds.has(id));
-
+      document.getElementById('detail-like-btn').classList.toggle('liked', likedIds.has(m.id));
       const delBtn = document.getElementById('detail-delete-btn');
       delBtn.style.display = isAdmin ? 'inline-block' : 'none';
-      delBtn.onclick = () => deleteMemory(id);
+      delBtn.onclick = () => deleteMemory(m.id);
 
-      document.getElementById('detail-modal').classList.add('open');
+      detailModal.classList.add('open');
     }
 
-    function closeDetailModal() {
-      document.getElementById('detail-modal').classList.remove('open');
+    document.getElementById('close-detail-btn').addEventListener('click', () => {
+      detailModal.classList.remove('open');
       document.getElementById('detail-media').innerHTML = '';
       activeDetailId = null;
-    }
+    });
 
     document.getElementById('detail-like-btn').addEventListener('click', async () => {
-      if (!activeDetailId) return;
+      if (!activeDetailId || !ensureSupabaseReady()) return;
       const already = likedIds.has(activeDetailId);
       const delta = already ? -1 : 1;
-      const { data } = await supabaseClient.rpc('toggle_like', {
+      const { data, error } = await supabaseClient.rpc('toggle_like', {
         recuerdo_id: activeDetailId, delta
       });
+      if (error) {
+        showToast('No se pudo actualizar el corazón.');
+        return;
+      }
       if (typeof data === 'number') {
         if (already) likedIds.delete(activeDetailId);
         else likedIds.add(activeDetailId);
@@ -1244,19 +1222,15 @@
       }
     });
 
-    // Moderación Admin
+    const adminModal = document.getElementById('admin-modal');
     function updateAdminUI() {
       const btn = document.getElementById('admin-toggle-btn');
-      if (isAdmin) {
-        btn.textContent = '🔓 Salir de Admin';
-        btn.classList.add('active');
-      } else {
-        btn.textContent = '🔒 Admin';
-        btn.classList.remove('active');
-      }
+      btn.textContent = isAdmin ? '🔓 Salir de Admin' : '🔒 Admin';
+      btn.classList.toggle('active', isAdmin);
     }
 
     document.getElementById('admin-toggle-btn').addEventListener('click', async () => {
+      if (!ensureSupabaseReady()) return;
       if (isAdmin) {
         await supabaseClient.auth.signOut();
         isAdmin = false;
@@ -1264,16 +1238,15 @@
         renderMemories();
         showToast('Sesión de administrador cerrada');
       } else {
-        document.getElementById('admin-modal').classList.add('open');
+        adminModal.classList.add('open');
       }
     });
 
-    function closeAdminModal() {
-      document.getElementById('admin-modal').classList.remove('open');
-    }
+    document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.remove('open'));
 
     document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!ensureSupabaseReady()) return;
       const email = document.getElementById('admin-email').value.trim();
       const password = document.getElementById('admin-password').value;
       const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -1283,25 +1256,24 @@
       }
       isAdmin = true;
       updateAdminUI();
-      closeAdminModal();
+      adminModal.classList.remove('open');
       renderMemories();
       showToast('Modo Moderador activado');
     });
 
     async function deleteMemory(id) {
-      if (!isAdmin) return;
+      if (!isAdmin || !ensureSupabaseReady()) return;
       if (!confirm('¿Seguro que deseas eliminar este recuerdo de forma permanente?')) return;
       const { error } = await supabaseClient.from('recuerdos').delete().eq('id', id);
       if (error) {
         showToast('No se pudo eliminar el recuerdo');
         return;
       }
-      closeDetailModal();
+      detailModal.classList.remove('open');
       showToast('Recuerdo eliminado');
       await fetchMemories();
     }
 
-    // Iniciar
     loadInitialData();
   </script>
 </body>
