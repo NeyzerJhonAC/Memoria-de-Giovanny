@@ -82,15 +82,15 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 64px 20px 24px;
+      padding: 48px 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .heaven-eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.28em;
+      font-size: 0.76rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 14px;
@@ -106,7 +106,7 @@
       padding: 8px;
       background: linear-gradient(135deg, rgba(255,255,255,0.85), var(--gold), rgba(255,255,255,0.4));
       box-shadow: 0 0 45px rgba(246, 211, 139, 0.55), 0 0 90px rgba(255, 232, 185, 0.35);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       animation: floatGentle 6s ease-in-out infinite;
     }
 
@@ -147,7 +147,7 @@
 
     .hero-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-size: clamp(2rem, 6vw, 3.6rem);
       font-weight: 700;
       line-height: 1.1;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
@@ -155,8 +155,8 @@
     }
 
     .hero-dates {
-      font-size: 1rem;
-      letter-spacing: 0.14em;
+      font-size: 0.98rem;
+      letter-spacing: 0.12em;
       color: var(--gold);
       margin-bottom: 14px;
       font-weight: 500;
@@ -166,23 +166,24 @@
       max-width: 640px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      font-size: clamp(1.12rem, 2.4vw, 1.45rem);
       color: var(--text-muted);
       line-height: 1.5;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .light-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 24px;
+      padding: 13px 24px;
+      min-height: 46px;
       border-radius: 999px;
       border: 1px solid rgba(246, 211, 139, 0.7);
       background: rgba(246, 211, 139, 0.18);
       color: #fffaf0;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       cursor: pointer;
       backdrop-filter: blur(10px);
       transition: all 0.25s ease;
@@ -202,7 +203,7 @@
 
     .light-count {
       margin-top: 10px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -210,9 +211,9 @@
       position: relative;
       z-index: 4;
       max-width: 780px;
-      margin: 0 auto 24px;
-      padding: 24px 28px;
-      border-radius: 26px;
+      margin: 0 auto 22px;
+      padding: 22px 22px;
+      border-radius: 24px;
       background: rgba(255, 255, 255, 0.11);
       border: 1px solid rgba(246, 211, 139, 0.35);
       backdrop-filter: blur(12px);
@@ -222,14 +223,14 @@
 
     .tribute-intro h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
       color: var(--gold);
       margin-bottom: 10px;
       font-weight: 700;
     }
 
     .tribute-intro p {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.65;
       color: var(--text-main);
       margin-bottom: 10px;
@@ -281,11 +282,12 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 10px 20px 26px;
+      padding: 8px 16px 24px;
     }
 
     .filter-btn {
-      padding: 10px 20px;
+      padding: 10px 18px;
+      min-height: 42px;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
@@ -309,13 +311,13 @@
       z-index: 4;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 20px 80px;
+      padding: 0 16px 76px;
       min-height: 280px;
     }
 
     .empty-state {
       text-align: center;
-      padding: 60px 24px;
+      padding: 52px 20px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px dashed rgba(255, 255, 255, 0.35);
       border-radius: 28px;
@@ -342,15 +344,15 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 26px;
-      padding: 16px 0;
+      gap: 22px;
+      padding: 14px 0;
     }
 
     .bubble-card {
-      width: 240px;
-      min-height: 240px;
+      width: 230px;
+      min-height: 230px;
       border-radius: 50%;
-      padding: 24px;
+      padding: 22px;
       background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
       border: 1px solid rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(12px);
@@ -395,11 +397,11 @@
     .bubble-overlay {
       position: relative;
       z-index: 1;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(15, 23, 42, 0.55);
       padding: 10px 14px;
       border-radius: 16px;
       backdrop-filter: blur(4px);
-      max-width: 92%;
+      max-width: 94%;
     }
 
     .bubble-tag {
@@ -412,7 +414,7 @@
     }
 
     .bubble-snippet {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       line-height: 1.35;
       color: #fff;
       display: -webkit-box;
@@ -430,8 +432,8 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     .grid-card {
@@ -492,7 +494,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(220, 38, 38, 0.9);
+      background: rgba(220, 38, 38, 0.92);
       color: #fff;
       border: none;
       border-radius: 999px;
@@ -521,22 +523,25 @@
       position: fixed;
       left: 50%;
       transform: translateX(-50%);
-      bottom: 24px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       padding: 14px 24px;
+      min-height: 50px;
       border-radius: 999px;
       border: none;
       background: linear-gradient(135deg, #f6d38b, #dfa65c);
       color: #1f1b18;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       cursor: pointer;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease;
       white-space: nowrap;
+      max-width: calc(100vw - 28px);
     }
 
     .fab-share:hover { transform: translateX(-50%) scale(1.04); }
@@ -545,7 +550,7 @@
       position: relative;
       z-index: 4;
       text-align: center;
-      padding: 28px 20px 104px;
+      padding: 28px 20px 108px;
       background: var(--earth-dark);
       color: rgba(255, 248, 236, 0.72);
       font-size: 0.9rem;
@@ -567,9 +572,9 @@
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: rgba(255, 255, 255, 0.55);
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -579,15 +584,16 @@
       color: var(--gold);
     }
 
+    /* Modales optimizados para móvil */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 14, 24, 0.76);
+      background: rgba(10, 14, 24, 0.8);
       backdrop-filter: blur(8px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 20px;
+      padding: 0;
       z-index: 100;
     }
 
@@ -595,63 +601,85 @@
 
     .modal-box {
       width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
+      max-width: 580px;
+      max-height: 92dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: #1b2438;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 24px;
-      padding: 28px;
+      border-radius: 26px 26px 0 0;
+      padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
       position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 -12px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+      .modal-box {
+        border-radius: 24px;
+        padding: 28px;
+        max-height: 90vh;
+      }
     }
 
     .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 34px;
-      height: 34px;
+      position: sticky;
+      float: right;
+      top: 0;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(27, 36, 56, 0.95);
       color: #fff;
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       cursor: pointer;
+      z-index: 5;
     }
 
     .modal-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       color: var(--gold);
       margin-bottom: 6px;
+      padding-right: 46px;
     }
 
     .modal-subtitle {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      line-height: 1.45;
     }
 
     .form-group { margin-bottom: 16px; }
 
     .form-group label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       color: #fffaf0;
     }
 
     .form-control {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 13px 14px;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 16px;
+    }
+
+    textarea.form-control {
+      min-height: 104px;
+      resize: vertical;
     }
 
     .form-control:focus { outline: none; border-color: var(--gold); }
@@ -659,17 +687,18 @@
     .quick-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .quick-tag {
-      padding: 5px 10px;
+      padding: 8px 13px;
+      min-height: 36px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -691,15 +720,16 @@
 
     .submit-btn {
       width: 100%;
-      padding: 13px;
+      padding: 15px 18px;
+      min-height: 52px;
       border-radius: 999px;
       border: none;
       background: linear-gradient(135deg, #f6d38b, #dfa65c);
       color: #1f1b18;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1rem;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -735,7 +765,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 18px;
+      padding: 10px 18px;
+      min-height: 44px;
       border-radius: 999px;
       border: 1px solid rgba(246, 211, 139, 0.5);
       background: rgba(246, 211, 139, 0.12);
@@ -748,13 +779,15 @@
 
     .toast {
       position: fixed;
-      top: 20px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
+      width: min(92vw, 480px);
+      text-align: center;
       background: #1b2438;
       border: 1px solid var(--gold);
       color: #fff;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 999px;
       font-size: 0.9rem;
       z-index: 200;
@@ -791,7 +824,7 @@
       Este espacio nació para honrar la vida de <strong>Santos Giovanny Castro Aldaba</strong> y reunir todo lo que nos dejó: Giovanny siempre vivirá en nuestros corazones, en cada vuelta por el rancho, en el eco de su risa y en el cariño de quienes lo acompañamos.
     </p>
     <p>
-      Siéntete libre de agregar todas las fotos que quieras y tengas con Giovanny, comparte tus videos, tus anécdotas o alguna cosa graciosa que te haya dicho —todos sabemos lo gracioso que era, y las ocurrencias que solo él decía merecen seguir acompañándonos.
+      Siéntete libre de agregar todas las fotos que quieras y tengas con Giovanny; comparte tus videos, tus anécdotas o alguna cosa graciosa que te haya dicho. Todos sabemos lo gracioso que era, y las ocurrencias, frases y salidas que solo él decía merecen seguir acompañándonos cada día.
     </p>
   </section>
 
@@ -837,13 +870,13 @@
 
   <div class="modal-backdrop" id="share-modal">
     <div class="modal-box">
-      <button type="button" class="modal-close" id="close-share-btn">×</button>
+      <button type="button" class="modal-close" id="close-share-btn" aria-label="Cerrar">×</button>
       <h2 class="modal-title">Compartir un recuerdo</h2>
       <p class="modal-subtitle">Puedes subir solo una foto, solo un video, solo una anécdota o combinarlos.</p>
       <form id="share-form">
         <div class="form-group">
           <label for="input-author">Tu nombre *</label>
-          <input type="text" id="input-author" class="form-control" placeholder="Ej. María López" required />
+          <input type="text" id="input-author" class="form-control" placeholder="Ej. María López" autocomplete="name" required />
         </div>
         <div class="form-group">
           <label for="input-relation">¿Qué eras para Giovanny? *</label>
@@ -859,7 +892,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="input-text">Tu anécdota o mensaje (opcional)</label>
+          <label for="input-text">Tu anécdota, broma o mensaje (opcional)</label>
           <textarea id="input-text" class="form-control" rows="4" placeholder="Cuéntanos un momento bonito, una broma o algo que quieras decirle..."></textarea>
         </div>
         <div class="form-group">
@@ -875,7 +908,7 @@
         </div>
         <div class="form-group">
           <label for="input-video-url">O pega un enlace de YouTube (opcional)</label>
-          <input type="url" id="input-video-url" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+          <input type="url" id="input-video-url" class="form-control" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." />
         </div>
         <button type="submit" class="submit-btn" id="submit-memory-btn">Publicar en el cielo de recuerdos</button>
       </form>
@@ -884,7 +917,7 @@
 
   <div class="modal-backdrop" id="detail-modal">
     <div class="modal-box">
-      <button type="button" class="modal-close" id="close-detail-btn">×</button>
+      <button type="button" class="modal-close" id="close-detail-btn" aria-label="Cerrar">×</button>
       <div class="detail-media" id="detail-media"></div>
       <span class="card-relation" id="detail-relation"></span>
       <h2 class="modal-title" id="detail-author" style="margin-bottom:10px;"></h2>
@@ -898,17 +931,17 @@
 
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box" style="max-width:420px;">
-      <button type="button" class="modal-close" id="close-admin-btn">×</button>
+      <button type="button" class="modal-close" id="close-admin-btn" aria-label="Cerrar">×</button>
       <h2 class="modal-title">Modo Moderador</h2>
       <p class="modal-subtitle">Solo tú puedes eliminar recuerdos inapropiados.</p>
       <form id="admin-login-form">
         <div class="form-group">
           <label for="admin-email">Correo de administrador</label>
-          <input type="email" id="admin-email" class="form-control" required />
+          <input type="email" id="admin-email" class="form-control" autocomplete="email" required />
         </div>
         <div class="form-group">
           <label for="admin-password">Contraseña</label>
-          <input type="password" id="admin-password" class="form-control" required />
+          <input type="password" id="admin-password" class="form-control" autocomplete="current-password" required />
         </div>
         <button type="submit" class="submit-btn">Iniciar sesión</button>
       </form>
@@ -984,17 +1017,22 @@
     function getYouTubeEmbed(url) {
       if (!url) return null;
       const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+      return match ? 'https://www.youtube.com/embed/' + match[1] : null;
     }
 
     function escapeHtml(str) {
       if (!str) return '';
+      const amp = String.fromCharCode(38) + 'amp;';
+      const lt = String.fromCharCode(38) + 'lt;';
+      const gt = String.fromCharCode(38) + 'gt;';
+      const quot = String.fromCharCode(38) + 'quot;';
+      const apos = String.fromCharCode(38) + '#39;';
       return String(str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, amp)
+        .replace(/</g, lt)
+        .replace(/>/g, gt)
+        .replace(/"/g, quot)
+        .replace(/'/g, apos);
     }
 
     function ensureSupabaseReady() {
@@ -1175,6 +1213,7 @@
     const shareModal = document.getElementById('share-modal');
     document.getElementById('fab-share-btn').addEventListener('click', () => shareModal.classList.add('open'));
     document.getElementById('close-share-btn').addEventListener('click', () => shareModal.classList.remove('open'));
+    shareModal.addEventListener('click', (e) => { if (e.target === shareModal) shareModal.classList.remove('open'); });
     document.querySelectorAll('.quick-tag').forEach(tag => {
       tag.addEventListener('click', () => {
         document.getElementById('input-relation').value = tag.dataset.rel;
@@ -1281,6 +1320,13 @@
       document.getElementById('detail-media').innerHTML = '';
       activeDetailId = null;
     });
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) {
+        detailModal.classList.remove('open');
+        document.getElementById('detail-media').innerHTML = '';
+        activeDetailId = null;
+      }
+    });
 
     document.getElementById('detail-like-btn').addEventListener('click', async () => {
       if (!activeDetailId || !ensureSupabaseReady()) return;
@@ -1326,6 +1372,7 @@
     });
 
     document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.remove('open'));
+    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.remove('open'); });
 
     document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
