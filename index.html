@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" href="data:," />
   <title>En Memoria de Santos Giovanny Castro Aldaba</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,13 +33,22 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-main);
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, #5a6d91 60%, var(--sky-glow) 78%, var(--earth-mid) 92%, var(--earth-dark) 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100dvh;
       position: relative;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
     }
 
     #stars-container {
@@ -196,7 +205,7 @@
     }
 
     .light-btn:disabled {
-      opacity: 0.82;
+      opacity: 0.85;
       cursor: default;
       background: rgba(246, 211, 139, 0.24);
     }
@@ -584,92 +593,107 @@
       color: var(--gold);
     }
 
-    /* Modales optimizados para móvil */
+    /* Modales estables (sin sticky/shift en móvil) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 14, 24, 0.8);
+      background: rgba(10, 14, 24, 0.82);
       backdrop-filter: blur(8px);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 0;
+      padding: 12px;
       z-index: 100;
+      overflow: hidden;
     }
 
     .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 580px;
-      max-height: 92dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      max-width: 560px;
+      max-height: calc(100dvh - 24px);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
       background: #1b2438;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 26px 26px 0 0;
-      padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
-      position: relative;
-      box-shadow: 0 -12px 50px rgba(0, 0, 0, 0.55);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     }
 
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 20px;
-      }
-      .modal-box {
-        border-radius: 24px;
-        padding: 28px;
-        max-height: 90vh;
-      }
-    }
-
-    .modal-close {
-      position: sticky;
-      float: right;
-      top: 0;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(27, 36, 56, 0.95);
-      color: #fff;
-      font-size: 1.25rem;
-      cursor: pointer;
-      z-index: 5;
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: #1b2438;
     }
 
     .modal-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
+      font-size: 1.75rem;
+      line-height: 1.1;
       color: var(--gold);
-      margin-bottom: 6px;
-      padding-right: 46px;
+      margin-bottom: 4px;
     }
 
     .modal-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
-    .form-group { margin-bottom: 16px; }
+    .modal-close {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      overflow-x: clip;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .modal-footer {
+      padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: #1b2438;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      min-width: 0;
+    }
 
     .form-group label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       color: #fffaf0;
     }
 
     .form-control {
+      display: block;
       width: 100%;
-      padding: 13px 14px;
-      min-height: 46px;
-      border-radius: 14px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 11px 13px;
+      min-height: 44px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
@@ -678,68 +702,80 @@
     }
 
     textarea.form-control {
-      min-height: 104px;
+      min-height: 92px;
       resize: vertical;
     }
 
     .form-control:focus { outline: none; border-color: var(--gold); }
 
+    .field-hint {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
     .quick-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .quick-tag {
-      padding: 8px 13px;
-      min-height: 36px;
+      padding: 7px 12px;
+      min-height: 34px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
     .quick-tag:hover { border-color: var(--gold); color: var(--gold); }
 
-    .preview-box {
+    .preview-grid {
       margin-top: 10px;
-      border-radius: 14px;
-      overflow: hidden;
-      display: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 8px;
     }
 
-    .preview-box img {
+    .preview-grid img {
       width: 100%;
-      max-height: 220px;
+      height: 88px;
       object-fit: cover;
+      border-radius: 10px;
       display: block;
     }
 
     .submit-btn {
       width: 100%;
-      padding: 15px 18px;
-      min-height: 52px;
+      padding: 14px 18px;
+      min-height: 48px;
       border-radius: 999px;
       border: none;
       background: linear-gradient(135deg, #f6d38b, #dfa65c);
       color: #1f1b18;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
-      margin-top: 10px;
     }
 
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    .detail-media {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .detail-media img, .detail-media video, .detail-media iframe {
       width: 100%;
-      max-height: 360px;
-      border-radius: 16px;
+      max-height: 340px;
+      border-radius: 14px;
       object-fit: cover;
-      margin-bottom: 16px;
       display: block;
     }
 
@@ -747,7 +783,7 @@
       font-size: 1rem;
       line-height: 1.65;
       color: var(--text-main);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       white-space: pre-wrap;
     }
 
@@ -757,8 +793,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      width: 100%;
     }
 
     .like-btn {
@@ -782,17 +817,18 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(92vw, 480px);
+      width: min(92vw, 520px);
       text-align: center;
       background: #1b2438;
       border: 1px solid var(--gold);
       color: #fff;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-size: 0.9rem;
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-size: 0.88rem;
+      line-height: 1.35;
       z-index: 200;
       display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
   </style>
 </head>
@@ -870,80 +906,103 @@
 
   <div class="modal-backdrop" id="share-modal">
     <div class="modal-box">
-      <button type="button" class="modal-close" id="close-share-btn" aria-label="Cerrar">×</button>
-      <h2 class="modal-title">Compartir un recuerdo</h2>
-      <p class="modal-subtitle">Puedes subir solo una foto, solo un video, solo una anécdota o combinarlos.</p>
-      <form id="share-form">
-        <div class="form-group">
-          <label for="input-author">Tu nombre *</label>
-          <input type="text" id="input-author" class="form-control" placeholder="Ej. María López" autocomplete="name" required />
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Compartir un recuerdo</h2>
+          <p class="modal-subtitle">Puedes subir varias fotos, un video, una anécdota o combinarlos.</p>
         </div>
-        <div class="form-group">
-          <label for="input-relation">¿Qué eras para Giovanny? *</label>
-          <input type="text" id="input-relation" class="form-control" placeholder="Escribe libremente (ej. Su tía, Amigo del rancho, Prima...)" required />
-          <div class="quick-tags">
-            <button type="button" class="quick-tag" data-rel="Madre">Madre</button>
-            <button type="button" class="quick-tag" data-rel="Padre">Padre</button>
-            <button type="button" class="quick-tag" data-rel="Hermana">Hermana</button>
-            <button type="button" class="quick-tag" data-rel="Hermano">Hermano</button>
-            <button type="button" class="quick-tag" data-rel="Abuelo/a">Abuelo/a</button>
-            <button type="button" class="quick-tag" data-rel="Primo/a">Primo/a</button>
-            <button type="button" class="quick-tag" data-rel="Amigo/a">Amigo/a</button>
+        <button type="button" class="modal-close" id="close-share-btn" aria-label="Cerrar">×</button>
+      </div>
+      <form id="share-form" style="display:contents;">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="input-author">Tu nombre *</label>
+            <input type="text" id="input-author" class="form-control" placeholder="Ej. María López" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="input-relation">¿Qué eras para Giovanny? *</label>
+            <input type="text" id="input-relation" class="form-control" placeholder="Escribe libremente (ej. Su tía, Amigo...)" required />
+            <div class="quick-tags">
+              <button type="button" class="quick-tag" data-rel="Madre">Madre</button>
+              <button type="button" class="quick-tag" data-rel="Padre">Padre</button>
+              <button type="button" class="quick-tag" data-rel="Hermana">Hermana</button>
+              <button type="button" class="quick-tag" data-rel="Hermano">Hermano</button>
+              <button type="button" class="quick-tag" data-rel="Abuelo/a">Abuelo/a</button>
+              <button type="button" class="quick-tag" data-rel="Primo/a">Primo/a</button>
+              <button type="button" class="quick-tag" data-rel="Amigo/a">Amigo/a</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="input-text">Tu anécdota, broma o mensaje (opcional)</label>
+            <textarea id="input-text" class="form-control" rows="4" placeholder="Cuéntanos un momento bonito, una broma o algo que quieras decirle..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="input-photo">Subir fotos (opcional, puedes elegir varias)</label>
+            <input type="file" id="input-photo" class="form-control" accept="image/*" multiple />
+            <div class="preview-grid" id="photo-preview-grid"></div>
+          </div>
+          <div class="form-group">
+            <label for="input-video-file">Subir un video corto (opcional)</label>
+            <input type="file" id="input-video-file" class="form-control" accept="video/mp4,video/quicktime,video/webm,video/*" />
+            <p class="field-hint" id="video-file-hint">Si falla al subir en Supabase, revisa el límite de tamaño y tipos MIME permitidos en el bucket <strong>archivos</strong>.</p>
+          </div>
+          <div class="form-group">
+            <label for="input-video-url">O pega un enlace de YouTube (opcional)</label>
+            <input type="url" id="input-video-url" class="form-control" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." />
           </div>
         </div>
-        <div class="form-group">
-          <label for="input-text">Tu anécdota, broma o mensaje (opcional)</label>
-          <textarea id="input-text" class="form-control" rows="4" placeholder="Cuéntanos un momento bonito, una broma o algo que quieras decirle..."></textarea>
+        <div class="modal-footer">
+          <button type="submit" class="submit-btn" id="submit-memory-btn">Publicar en el cielo de recuerdos</button>
         </div>
-        <div class="form-group">
-          <label for="input-photo">Subir una foto (opcional)</label>
-          <input type="file" id="input-photo" class="form-control" accept="image/*" />
-          <div class="preview-box" id="photo-preview-box">
-            <img id="photo-preview-img" src="" alt="Vista previa" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="input-video-file">Subir un video corto (opcional)</label>
-          <input type="file" id="input-video-file" class="form-control" accept="video/*" />
-        </div>
-        <div class="form-group">
-          <label for="input-video-url">O pega un enlace de YouTube (opcional)</label>
-          <input type="url" id="input-video-url" class="form-control" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." />
-        </div>
-        <button type="submit" class="submit-btn" id="submit-memory-btn">Publicar en el cielo de recuerdos</button>
       </form>
     </div>
   </div>
 
   <div class="modal-backdrop" id="detail-modal">
     <div class="modal-box">
-      <button type="button" class="modal-close" id="close-detail-btn" aria-label="Cerrar">×</button>
-      <div class="detail-media" id="detail-media"></div>
-      <span class="card-relation" id="detail-relation"></span>
-      <h2 class="modal-title" id="detail-author" style="margin-bottom:10px;"></h2>
-      <p class="detail-text" id="detail-text"></p>
-      <div class="detail-actions">
-        <button type="button" class="like-btn" id="detail-like-btn">❤️ Me conmueve (<span id="detail-like-count">0</span>)</button>
-        <button type="button" class="btn-delete-card" id="detail-delete-btn" style="position:static;display:none;">🗑️ Eliminar</button>
+      <div class="modal-header">
+        <div>
+          <span class="card-relation" id="detail-relation"></span>
+          <h2 class="modal-title" id="detail-author"></h2>
+        </div>
+        <button type="button" class="modal-close" id="close-detail-btn" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-media" id="detail-media"></div>
+        <p class="detail-text" id="detail-text"></p>
+      </div>
+      <div class="modal-footer">
+        <div class="detail-actions">
+          <button type="button" class="like-btn" id="detail-like-btn">❤️ Me conmueve (<span id="detail-like-count">0</span>)</button>
+          <button type="button" class="btn-delete-card" id="detail-delete-btn" style="position:static;display:none;">🗑️ Eliminar</button>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box" style="max-width:420px;">
-      <button type="button" class="modal-close" id="close-admin-btn" aria-label="Cerrar">×</button>
-      <h2 class="modal-title">Modo Moderador</h2>
-      <p class="modal-subtitle">Solo tú puedes eliminar recuerdos inapropiados.</p>
-      <form id="admin-login-form">
-        <div class="form-group">
-          <label for="admin-email">Correo de administrador</label>
-          <input type="email" id="admin-email" class="form-control" autocomplete="email" required />
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Modo Moderador</h2>
+          <p class="modal-subtitle">Solo tú puedes eliminar recuerdos inapropiados.</p>
         </div>
-        <div class="form-group">
-          <label for="admin-password">Contraseña</label>
-          <input type="password" id="admin-password" class="form-control" autocomplete="current-password" required />
+        <button type="button" class="modal-close" id="close-admin-btn" aria-label="Cerrar">×</button>
+      </div>
+      <form id="admin-login-form" style="display:contents;">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="admin-email">Correo de administrador</label>
+            <input type="email" id="admin-email" class="form-control" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="admin-password">Contraseña</label>
+            <input type="password" id="admin-password" class="form-control" autocomplete="current-password" required />
+          </div>
         </div>
-        <button type="submit" class="submit-btn">Iniciar sesión</button>
+        <div class="modal-footer">
+          <button type="submit" class="submit-btn">Iniciar sesión</button>
+        </div>
       </form>
     </div>
   </div>
@@ -992,7 +1051,7 @@
 
     function renderSkyLights(count) {
       starsContainer.querySelectorAll('.lit-candle-star').forEach(el => el.remove());
-      const visibleCount = Math.min(count, 120);
+      const visibleCount = Math.min(Math.max(0, count), 120);
       for (let i = 0; i < visibleCount; i++) addLitStarToSky();
     }
 
@@ -1006,12 +1065,17 @@
         : '✨ Encender una luz para Giovanny';
     }
 
+    function syncBodyModalLock() {
+      const anyOpen = document.querySelector('.modal-backdrop.open');
+      document.body.classList.toggle('modal-open', Boolean(anyOpen));
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 4200);
     }
 
     function getYouTubeEmbed(url) {
@@ -1035,6 +1099,22 @@
         .replace(/'/g, apos);
     }
 
+    function parseMemoryPhotos(m) {
+      const urls = [];
+      if (Array.isArray(m.photo_urls)) {
+        m.photo_urls.forEach(u => { if (u) urls.push(u); });
+      } else if (typeof m.photo_urls === 'string' && m.photo_urls.trim()) {
+        try {
+          const parsed = JSON.parse(m.photo_urls);
+          if (Array.isArray(parsed)) parsed.forEach(u => { if (u) urls.push(u); });
+        } catch (_) {}
+      }
+      if (m.photo_url && !urls.includes(m.photo_url)) {
+        urls.unshift(m.photo_url);
+      }
+      return urls;
+    }
+
     function ensureSupabaseReady() {
       if (!supabaseClient) {
         showToast('No cargó la librería de Supabase. Revisa tu conexión o bloqueadores.');
@@ -1043,9 +1123,25 @@
       return true;
     }
 
+    async function loadLightsCount() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient
+        .from('luces')
+        .select('total')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (error) {
+        console.warn('Error cargando luces:', error.message);
+        return;
+      }
+      const total = data ? (Number(data.total) || 0) : 0;
+      document.getElementById('light-total').textContent = total;
+      renderSkyLights(total);
+    }
+
     async function loadInitialData() {
       syncLightButtonState();
-
       if (!supabaseClient) {
         document.getElementById('memories-container').innerHTML = `
           <div class="empty-state">
@@ -1055,16 +1151,7 @@
         return;
       }
 
-      const { data: lucesData } = await supabaseClient
-        .from('luces')
-        .select('total')
-        .eq('id', 1)
-        .single();
-      if (lucesData) {
-        const total = Number(lucesData.total) || 0;
-        document.getElementById('light-total').textContent = total;
-        renderSkyLights(total);
-      }
+      await loadLightsCount();
 
       const { data: sessionData } = await supabaseClient.auth.getSession();
       if (sessionData && sessionData.session) {
@@ -1098,7 +1185,7 @@
       const container = document.getElementById('memories-container');
       let filtered = [...memories];
 
-      if (currentFilter === 'photos') filtered = filtered.filter(m => Boolean(m.photo_url));
+      if (currentFilter === 'photos') filtered = filtered.filter(m => parseMemoryPhotos(m).length > 0);
       else if (currentFilter === 'stories') filtered = filtered.filter(m => m.text && m.text.trim().length > 0);
       else if (currentFilter === 'videos') filtered = filtered.filter(m => Boolean(m.video_url));
 
@@ -1106,7 +1193,7 @@
         container.innerHTML = `
           <div class="empty-state">
             <h3>Aún no hay recuerdos aquí</h3>
-            <p>Usa <strong>“＋ Compartir un recuerdo”</strong> para subir la primera foto, video o anécdota de Giovanny.</p>
+            <p>Usa <strong>“＋ Compartir un recuerdo”</strong> para subir fotos, videos o anécdotas de Giovanny.</p>
           </div>`;
         return;
       }
@@ -1116,9 +1203,12 @@
         container.innerHTML = `<div class="bubbles-stage">${shuffled.map((m, idx) => {
           const dur = (6 + (idx % 5)).toFixed(1);
           const delay = -(idx * 0.9).toFixed(1);
-          const typeLabel = m.video_url ? '🎬 Video' : (m.photo_url ? '📸 Foto' : '💌 Recuerdo');
-          const bg = m.photo_url ? `<img class="bubble-thumb" src="${m.photo_url}" alt="Recuerdo de ${escapeHtml(m.author)}" />` : '';
-          const snippet = m.text ? escapeHtml(m.text) : (m.video_url ? 'Haz clic para ver este video' : 'Haz clic para ver esta foto');
+          const photos = parseMemoryPhotos(m);
+          const typeLabel = m.video_url
+            ? '🎬 Video'
+            : (photos.length > 1 ? `📸 ${photos.length} fotos` : (photos.length === 1 ? '📸 Foto' : '💌 Recuerdo'));
+          const bg = photos[0] ? `<img class="bubble-thumb" src="${escapeHtml(photos[0])}" alt="Recuerdo de ${escapeHtml(m.author)}" />` : '';
+          const snippet = m.text ? escapeHtml(m.text) : (m.video_url ? 'Haz clic para ver este video' : 'Haz clic para ver las fotos');
           return `
             <div class="bubble-card" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
               ${bg}
@@ -1132,14 +1222,16 @@
         }).join('')}</div>`;
       } else {
         container.innerHTML = `<div class="cards-grid">${filtered.map(m => {
+          const photos = parseMemoryPhotos(m);
           let mediaHtml = '';
-          if (m.photo_url) {
-            mediaHtml = `<img src="${m.photo_url}" alt="Foto compartida por ${escapeHtml(m.author)}" />`;
+          if (photos.length > 0) {
+            const extraBadge = photos.length > 1 ? `<span class="btn-delete-card" style="background:rgba(15,23,42,0.82);right:auto;left:10px;">+${photos.length - 1} fotos</span>` : '';
+            mediaHtml = `${extraBadge}<img src="${escapeHtml(photos[0])}" alt="Foto compartida por ${escapeHtml(m.author)}" />`;
           } else if (m.video_url) {
             const yt = getYouTubeEmbed(m.video_url);
             mediaHtml = yt
               ? `<iframe src="${yt}" style="width:100%;height:220px;border:0;" allowfullscreen></iframe>`
-              : `<video src="${m.video_url}" controls></video>`;
+              : `<video src="${escapeHtml(m.video_url)}" controls playsinline preload="metadata"></video>`;
           }
           return `
             <article class="grid-card" data-id="${m.id}">
@@ -1205,15 +1297,28 @@
       syncLightButtonState();
       if (typeof data === 'number') {
         document.getElementById('light-total').textContent = data;
-        addLitStarToSky();
+        renderSkyLights(data);
+      } else {
+        await loadLightsCount();
       }
       showToast('✨ Tu luz quedó encendida en el cielo por Giovanny');
     });
 
     const shareModal = document.getElementById('share-modal');
-    document.getElementById('fab-share-btn').addEventListener('click', () => shareModal.classList.add('open'));
-    document.getElementById('close-share-btn').addEventListener('click', () => shareModal.classList.remove('open'));
-    shareModal.addEventListener('click', (e) => { if (e.target === shareModal) shareModal.classList.remove('open'); });
+    document.getElementById('fab-share-btn').addEventListener('click', () => {
+      shareModal.classList.add('open');
+      syncBodyModalLock();
+    });
+    document.getElementById('close-share-btn').addEventListener('click', () => {
+      shareModal.classList.remove('open');
+      syncBodyModalLock();
+    });
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) {
+        shareModal.classList.remove('open');
+        syncBodyModalLock();
+      }
+    });
     document.querySelectorAll('.quick-tag').forEach(tag => {
       tag.addEventListener('click', () => {
         document.getElementById('input-relation').value = tag.dataset.rel;
@@ -1221,22 +1326,38 @@
     });
 
     document.getElementById('input-photo').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      const box = document.getElementById('photo-preview-box');
-      const img = document.getElementById('photo-preview-img');
-      if (file) {
+      const files = Array.from(e.target.files || []);
+      const grid = document.getElementById('photo-preview-grid');
+      grid.innerHTML = '';
+      files.forEach(file => {
+        const img = document.createElement('img');
         img.src = URL.createObjectURL(file);
-        box.style.display = 'block';
-      } else {
-        box.style.display = 'none';
+        img.alt = file.name;
+        grid.appendChild(img);
+      });
+    });
+
+    document.getElementById('input-video-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      const hint = document.getElementById('video-file-hint');
+      if (!file) {
+        hint.textContent = 'Si falla al subir en Supabase, revisa el límite de tamaño y tipos MIME permitidos en el bucket archivos.';
+        return;
+      }
+      const mb = (file.size / (1024 * 1024)).toFixed(1);
+      hint.textContent = `Video seleccionado: ${file.name} (${mb} MB).`;
+      if (file.size > 50 * 1024 * 1024) {
+        hint.textContent += ' Nota: si excede el límite del bucket en Supabase, súbelo a YouTube y pega el enlace.';
       }
     });
 
     async function uploadFile(file) {
       const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
       const path = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${cleanName}`;
-      const { error } = await supabaseClient.storage.from('archivos').upload(path, file);
-      if (error) throw error;
+      const { error } = await supabaseClient.storage
+        .from('archivos')
+        .upload(path, file, { contentType: file.type || undefined, upsert: false });
+      if (error) throw new Error(`Storage (${file.name}): ${error.message}`);
       const { data } = supabaseClient.storage.from('archivos').getPublicUrl(path);
       return data.publicUrl;
     }
@@ -1248,38 +1369,71 @@
       const author = document.getElementById('input-author').value.trim();
       const relation = document.getElementById('input-relation').value.trim();
       const text = document.getElementById('input-text').value.trim();
-      const photoFile = document.getElementById('input-photo').files[0];
+      const photoFiles = Array.from(document.getElementById('input-photo').files || []);
       const videoFile = document.getElementById('input-video-file').files[0];
       const ytUrl = document.getElementById('input-video-url').value.trim();
 
-      if (!text && !photoFile && !videoFile && !ytUrl) {
+      if (!text && photoFiles.length === 0 && !videoFile && !ytUrl) {
         showToast('Agrega al menos una foto, un video o una anécdota.');
         return;
       }
 
       const btn = document.getElementById('submit-memory-btn');
       btn.disabled = true;
-      btn.textContent = 'Publicando...';
+      btn.textContent = 'Subiendo archivos...';
 
       try {
-        let photo_url = null;
-        let video_url = null;
-        if (photoFile) photo_url = await uploadFile(photoFile);
-        if (videoFile) video_url = await uploadFile(videoFile);
-        else if (ytUrl) video_url = ytUrl;
+        const photoUrls = [];
+        for (const f of photoFiles) {
+          photoUrls.push(await uploadFile(f));
+        }
 
-        const { error } = await supabaseClient.from('recuerdos').insert([{
-          author, relation, text, photo_url, video_url, likes: 1
+        let video_url = null;
+        if (videoFile) {
+          btn.textContent = 'Subiendo video...';
+          video_url = await uploadFile(videoFile);
+        } else if (ytUrl) {
+          video_url = ytUrl;
+        }
+
+        const payload = {
+          author,
+          relation,
+          text,
+          photo_url: photoUrls[0] || null,
+          video_url,
+          likes: 1
+        };
+
+        let { error } = await supabaseClient.from('recuerdos').insert([{
+          ...payload,
+          photo_urls: photoUrls.length > 0 ? photoUrls : null
         }]);
+
+        // Compatibilidad si la tabla aún no tiene columna photo_urls
+        if (error && /photo_urls/i.test(error.message || '')) {
+          const fallbackText = photoUrls.length > 1
+            ? `${text ? text + '\n\n' : ''}[Fotos extra: ${photoUrls.slice(1).join(' , ')}]`
+            : text;
+          const retry = await supabaseClient.from('recuerdos').insert([{
+            ...payload,
+            text: fallbackText
+          }]);
+          error = retry.error;
+        }
+
         if (error) throw error;
 
         e.target.reset();
-        document.getElementById('photo-preview-box').style.display = 'none';
+        document.getElementById('photo-preview-grid').innerHTML = '';
+        document.getElementById('video-file-hint').textContent = 'Si falla al subir en Supabase, revisa el límite de tamaño y tipos MIME permitidos en el bucket archivos.';
         shareModal.classList.remove('open');
+        syncBodyModalLock();
         showToast('💛 Gracias por compartir tu recuerdo con Giovanny');
         await fetchMemories();
       } catch (err) {
-        showToast('Error al publicar: ' + (err.message || 'revisa permisos de Supabase'));
+        showToast('Error al publicar: ' + (err.message || 'revisa Supabase'));
+        console.error(err);
       } finally {
         btn.disabled = false;
         btn.textContent = 'Publicar en el cielo de recuerdos';
@@ -1292,14 +1446,17 @@
       if (!m) return;
       activeDetailId = m.id;
 
+      const photos = parseMemoryPhotos(m);
       const media = document.getElementById('detail-media');
       media.innerHTML = '';
-      if (m.photo_url) media.innerHTML += `<img src="${m.photo_url}" alt="Foto de ${escapeHtml(m.author)}" />`;
+      photos.forEach(url => {
+        media.innerHTML += `<img src="${escapeHtml(url)}" alt="Foto de ${escapeHtml(m.author)}" />`;
+      });
       if (m.video_url) {
         const yt = getYouTubeEmbed(m.video_url);
         media.innerHTML += yt
           ? `<iframe src="${yt}" style="height:315px;border:0;" allowfullscreen></iframe>`
-          : `<video src="${m.video_url}" controls></video>`;
+          : `<video src="${escapeHtml(m.video_url)}" controls playsinline preload="metadata"></video>`;
       }
 
       document.getElementById('detail-relation').textContent = m.relation;
@@ -1313,19 +1470,19 @@
       delBtn.onclick = () => deleteMemory(m.id);
 
       detailModal.classList.add('open');
+      syncBodyModalLock();
     }
 
-    document.getElementById('close-detail-btn').addEventListener('click', () => {
+    function closeDetailModal() {
       detailModal.classList.remove('open');
       document.getElementById('detail-media').innerHTML = '';
       activeDetailId = null;
-    });
+      syncBodyModalLock();
+    }
+
+    document.getElementById('close-detail-btn').addEventListener('click', closeDetailModal);
     detailModal.addEventListener('click', (e) => {
-      if (e.target === detailModal) {
-        detailModal.classList.remove('open');
-        document.getElementById('detail-media').innerHTML = '';
-        activeDetailId = null;
-      }
+      if (e.target === detailModal) closeDetailModal();
     });
 
     document.getElementById('detail-like-btn').addEventListener('click', async () => {
@@ -1368,11 +1525,20 @@
         showToast('Sesión de administrador cerrada');
       } else {
         adminModal.classList.add('open');
+        syncBodyModalLock();
       }
     });
 
-    document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.remove('open'));
-    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.remove('open'); });
+    document.getElementById('close-admin-btn').addEventListener('click', () => {
+      adminModal.classList.remove('open');
+      syncBodyModalLock();
+    });
+    adminModal.addEventListener('click', (e) => {
+      if (e.target === adminModal) {
+        adminModal.classList.remove('open');
+        syncBodyModalLock();
+      }
+    });
 
     document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1387,6 +1553,7 @@
       isAdmin = true;
       updateAdminUI();
       adminModal.classList.remove('open');
+      syncBodyModalLock();
       renderMemories();
       showToast('Modo Moderador activado');
     });
@@ -1399,7 +1566,7 @@
         showToast('No se pudo eliminar el recuerdo');
         return;
       }
-      detailModal.classList.remove('open');
+      closeDetailModal();
       showToast('Recuerdo eliminado');
       await fetchMemories();
     }
