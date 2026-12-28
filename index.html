@@ -919,11 +919,18 @@
       return match ? `https://www.youtube.com/embed/${match[1]}` : null;
     }
 
-    function escapeHtml(str) {
+       function escapeHtml(str) {
       if (!str) return '';
-      return str.replace(/[&<>"']/g, s => ({
-        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-      }[s]));
+      return String(str).replace(/[&<>"']/g, function (ch) {
+        switch (ch) {
+          case '&': return '&amp;';
+          case '<': return '&lt;';
+          case '>': return '&gt;';
+          case '"': return '&quot;';
+          case "'": return '&#39;';
+          default: return ch;
+        }
+      });
     }
 
     function ensureSupabaseReady() {
