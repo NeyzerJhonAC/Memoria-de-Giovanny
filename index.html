@@ -640,7 +640,6 @@
       color: var(--gold);
     }
 
-    /* Modales estables (sin sticky/shift en móvil) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -938,6 +937,20 @@
         <line x1="115" y1="162" x2="268" y2="160" stroke-width="2" />
         <line x1="115" y1="176" x2="268" y2="174" stroke-width="2" />
       </g>
+
+      <!-- Silueta de motociclista centrada al final del camino -->
+      <g transform="translate(720, 152) scale(0.72)" fill="#1f1b18" opacity="0.95">
+        <circle cx="0" cy="-64" r="11" />
+        <path d="M-14,-48 Q0,-55 14,-48 L19,-22 L10,-20 L8,-36 L-8,-36 L-10,-20 L-19,-22 Z" />
+        <rect x="-24" y="-34" width="48" height="4" rx="2" />
+        <rect x="-23" y="-42" width="8" height="6" rx="1.5" />
+        <rect x="15" y="-42" width="8" height="6" rx="1.5" />
+        <path d="M-11,-22 L11,-22 L15,4 L-15,4 Z" />
+        <path d="M-10,4 L-18,22 L-11,25 L-4,8 Z" />
+        <path d="M10,4 L18,22 L11,25 L4,8 Z" />
+        <ellipse cx="0" cy="14" rx="11" ry="15" fill="#14110f" />
+      </g>
+
       <path d="M0,185 Q380,175 720,190 T1440,182 L1440,220 L0,220 Z" fill="#1f1b18" />
     </svg>
   </div>
