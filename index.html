@@ -352,14 +352,29 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
-      gap: 22px;
+      align-items: flex-start;
+      gap: 24px;
       padding: 14px 0;
+    }
+
+    .bubble-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 230px;
+      cursor: pointer;
+      position: relative;
+      animation: bobBubble var(--bob-dur, 7s) ease-in-out infinite alternate;
+      animation-delay: var(--bob-delay, 0s);
+    }
+
+    .bubble-item:hover {
+      animation-play-state: paused;
     }
 
     .bubble-card {
       width: 230px;
-      min-height: 230px;
+      height: 230px;
       border-radius: 50%;
       padding: 20px;
       background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
@@ -371,12 +386,9 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      cursor: pointer;
       position: relative;
       overflow: hidden;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
-      animation: bobBubble var(--bob-dur, 7s) ease-in-out infinite alternate;
-      animation-delay: var(--bob-delay, 0s);
     }
 
     @keyframes bobBubble {
@@ -384,8 +396,7 @@
       100% { transform: translateY(-14px) rotate(0.8deg); }
     }
 
-    .bubble-card:hover {
-      animation-play-state: paused;
+    .bubble-item:hover .bubble-card {
       transform: scale(1.06);
       box-shadow: 0 20px 45px rgba(246, 211, 139, 0.28);
     }
@@ -396,29 +407,52 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.92;
+      opacity: 0.96;
       z-index: 0;
       pointer-events: none;
       border: 0;
       transition: opacity 0.3s ease;
     }
 
-    .bubble-card:hover .bubble-thumb { opacity: 1; }
+    .bubble-item:hover .bubble-thumb { opacity: 1; }
+
+    .bubble-badge {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--gold);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+
+    .bubble-caption-below {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      line-height: 1.25;
+      max-width: 100%;
+    }
 
     .bubble-overlay {
       position: relative;
       z-index: 1;
-      background: rgba(15, 23, 42, 0.55);
-      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.58);
+      padding: 12px 14px;
       border-radius: 16px;
       backdrop-filter: blur(4px);
       max-width: 94%;
-    }
-
-    .bubble-overlay--compact {
-      margin-top: auto;
-      padding: 6px 12px;
-      background: rgba(15, 23, 42, 0.58);
     }
 
     .bubble-tag {
@@ -430,16 +464,12 @@
       margin-bottom: 4px;
     }
 
-    .bubble-overlay--compact .bubble-tag {
-      margin-bottom: 2px;
-    }
-
     .bubble-snippet {
       font-size: 0.85rem;
       line-height: 1.35;
       color: #fff;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -449,10 +479,6 @@
       color: var(--gold);
       margin-top: 6px;
       font-weight: 600;
-    }
-
-    .bubble-overlay--compact .bubble-author {
-      margin-top: 2px;
     }
 
     .cards-grid {
@@ -1234,29 +1260,43 @@
           const dur = (6 + (idx % 5)).toFixed(1);
           const delay = -(idx * 0.9).toFixed(1);
           const photos = parseMemoryPhotos(m);
+          const hasMedia = photos.length > 0 || Boolean(m.video_url);
           const typeLabel = m.video_url
             ? '🎬 Video'
             : (photos.length > 1 ? `📸 ${photos.length} fotos` : (photos.length === 1 ? '📸 Foto' : '💌 Recuerdo'));
           const snippet = m.text ? escapeHtml(m.text) : '';
-          let bg = '';
-          if (photos[0]) {
-            bg = `<img class="bubble-thumb" src="${escapeHtml(photos[0])}" alt="Recuerdo de ${escapeHtml(m.author)}" />`;
-          } else if (m.video_url) {
-            const ytMuted = getYouTubeEmbed(m.video_url, true);
-            bg = ytMuted
-              ? `<iframe class="bubble-thumb" src="${ytMuted}" allow="autoplay; encrypted-media" loading="lazy"></iframe>`
-              : `<video class="bubble-thumb" src="${escapeHtml(m.video_url)}" autoplay muted loop playsinline preload="metadata"></video>`;
+
+          if (hasMedia) {
+            let mediaEl = '';
+            if (photos[0]) {
+              mediaEl = `<img class="bubble-thumb" src="${escapeHtml(photos[0])}" alt="Recuerdo de ${escapeHtml(m.author)}" />`;
+            } else {
+              const ytMuted = getYouTubeEmbed(m.video_url, true);
+              mediaEl = ytMuted
+                ? `<iframe class="bubble-thumb" src="${ytMuted}" allow="autoplay; encrypted-media" loading="lazy"></iframe>`
+                : `<video class="bubble-thumb" src="${escapeHtml(m.video_url)}" autoplay muted loop playsinline preload="metadata"></video>`;
+            }
+            return `
+              <div class="bubble-item" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
+                <div class="bubble-card">
+                  <span class="bubble-badge">${typeLabel}</span>
+                  ${mediaEl}
+                  ${isAdmin ? `<button type="button" class="btn-delete-card" data-del="${m.id}">✕</button>` : ''}
+                </div>
+                <div class="bubble-caption-below">${escapeHtml(m.author)} · ${escapeHtml(m.relation)}</div>
+              </div>`;
           }
-          const isCompact = !snippet && (photos.length > 0 || Boolean(m.video_url));
+
           return `
-            <div class="bubble-card" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
-              ${bg}
-              <div class="bubble-overlay ${isCompact ? 'bubble-overlay--compact' : ''}">
-                <div class="bubble-tag">${typeLabel}</div>
-                ${snippet ? `<div class="bubble-snippet">${snippet}</div>` : ''}
-                <div class="bubble-author">${escapeHtml(m.author)} · ${escapeHtml(m.relation)}</div>
+            <div class="bubble-item" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
+              <div class="bubble-card">
+                <div class="bubble-overlay">
+                  <div class="bubble-tag">${typeLabel}</div>
+                  ${snippet ? `<div class="bubble-snippet">${snippet}</div>` : ''}
+                  <div class="bubble-author">${escapeHtml(m.author)} · ${escapeHtml(m.relation)}</div>
+                </div>
+                ${isAdmin ? `<button type="button" class="btn-delete-card" data-del="${m.id}">✕</button>` : ''}
               </div>
-              ${isAdmin ? `<button type="button" class="btn-delete-card" data-del="${m.id}">✕</button>` : ''}
             </div>`;
         }).join('')}</div>`;
       } else {
