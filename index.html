@@ -26,7 +26,7 @@
       --glass-bg: rgba(255, 255, 255, 0.14);
       --glass-border: rgba(255, 255, 255, 0.28);
       --text-main: #fffaf2;
-      --text-muted: rgba(255, 248, 236, 0.8);
+      --text-muted: rgba(255, 248, 236, 0.82);
       --earth-dark: #1f1b18;
       --earth-mid: #3a3027;
     }
@@ -41,7 +41,20 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-main);
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, #5a6d91 60%, var(--sky-glow) 78%, var(--earth-mid) 92%, var(--earth-dark) 100%);
+      /* Transición de cielo más suave y continua en pantallas altas */
+      background: linear-gradient(
+        180deg,
+        var(--sky-top) 0%,
+        #1c3059 22%,
+        var(--sky-mid) 38%,
+        #4c628a 52%,
+        #787a94 64%,
+        #a88a8c 74%,
+        var(--sky-glow) 83%,
+        #7c5c4a 90%,
+        var(--earth-mid) 95%,
+        var(--earth-dark) 100%
+      );
       min-height: 100dvh;
       position: relative;
     }
@@ -75,8 +88,8 @@
     .cloud {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 246, 235, 0.28) 0%, rgba(255, 246, 235, 0) 70%);
-      filter: blur(18px);
+      background: radial-gradient(circle, rgba(255, 246, 235, 0.26) 0%, rgba(255, 246, 235, 0) 70%);
+      filter: blur(20px);
       pointer-events: none;
       z-index: 1;
       animation: drift linear infinite;
@@ -91,10 +104,30 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 48px 18px 20px;
+      padding: 52px 18px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    /* Niebla cálida sutil detrás del retrato */
+    .heaven-hero::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, 95vw);
+      height: 440px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(246, 211, 139, 0.24) 0%,
+        rgba(212, 159, 131, 0.12) 42%,
+        rgba(212, 159, 131, 0) 74%
+      );
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .heaven-eyebrow {
@@ -113,8 +146,8 @@
       aspect-ratio: 3 / 4;
       border-radius: 36px;
       padding: 8px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.85), var(--gold), rgba(255,255,255,0.4));
-      box-shadow: 0 0 45px rgba(246, 211, 139, 0.55), 0 0 90px rgba(255, 232, 185, 0.35);
+      background: linear-gradient(135deg, rgba(255,255,255,0.88), var(--gold), rgba(255,255,255,0.42));
+      box-shadow: 0 0 48px rgba(246, 211, 139, 0.55), 0 0 96px rgba(255, 232, 185, 0.35);
       margin-bottom: 22px;
       animation: floatGentle 6s ease-in-out infinite;
     }
@@ -172,14 +205,28 @@
     }
 
     .hero-quote {
-      max-width: 640px;
+      position: relative;
+      max-width: 660px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+      font-size: clamp(1.16rem, 2.4vw, 1.48rem);
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.6;
       margin-bottom: 22px;
+      padding: 0 18px;
     }
+
+    .hero-quote::before,
+    .hero-quote::after {
+      font-family: 'Cormorant Garamond', serif;
+      color: rgba(246, 211, 139, 0.55);
+      font-size: 2rem;
+      line-height: 0;
+      vertical-align: -0.28em;
+    }
+
+    .hero-quote::before { content: '“'; margin-right: 4px; }
+    .hero-quote::after { content: '”'; margin-left: 4px; }
 
     .light-btn {
       display: inline-flex;
@@ -220,8 +267,8 @@
       position: relative;
       z-index: 4;
       max-width: 780px;
-      margin: 0 auto 22px;
-      padding: 22px 22px;
+      margin: 0 auto 24px;
+      padding: 24px 24px;
       border-radius: 24px;
       background: rgba(255, 255, 255, 0.11);
       border: 1px solid rgba(246, 211, 139, 0.35);
@@ -232,17 +279,17 @@
 
     .tribute-intro h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-weight: 700;
     }
 
     .tribute-intro p {
-      font-size: 0.96rem;
-      line-height: 1.65;
+      font-size: 0.97rem;
+      line-height: 1.75;
       color: var(--text-main);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .tribute-intro p:last-child {
@@ -267,21 +314,22 @@
       100% { opacity: 0; transform: translateY(-85vh) scale(0.3); }
     }
 
+    /* Variación orgánica de estrellas encendidas */
     .lit-candle-star {
       position: fixed;
-      width: 7px;
-      height: 7px;
+      width: var(--star-size, 7px);
+      height: var(--star-size, 7px);
       border-radius: 50%;
       background: radial-gradient(circle, #fffbe6 0%, #f6d38b 50%, rgba(246, 211, 139, 0) 100%);
-      box-shadow: 0 0 12px 3px rgba(246, 211, 139, 0.75);
+      box-shadow: 0 0 var(--star-glow, 12px) var(--star-spread, 3px) rgba(246, 211, 139, 0.72);
       pointer-events: none;
       z-index: 1;
-      animation: candleGlow 3.2s ease-in-out infinite alternate;
+      animation: candleGlow var(--star-dur, 3.2s) ease-in-out infinite alternate;
     }
 
     @keyframes candleGlow {
-      0% { opacity: 0.55; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.35); }
+      0% { opacity: 0.5; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1.38); }
     }
 
     .filter-nav {
@@ -291,7 +339,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 8px 16px 24px;
+      padding: 8px 16px 26px;
     }
 
     .filter-btn {
@@ -315,12 +363,24 @@
       font-weight: 700;
     }
 
+    .filter-btn--play {
+      border-color: rgba(246, 211, 139, 0.75);
+      background: rgba(246, 211, 139, 0.2);
+      color: #fffaf0;
+      font-weight: 600;
+    }
+
+    .filter-btn--play:hover {
+      background: var(--gold);
+      color: #1f1b18;
+    }
+
     .memories-wrapper {
       position: relative;
       z-index: 4;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 16px 76px;
+      padding: 0 16px 80px;
       min-height: 280px;
     }
 
@@ -345,7 +405,7 @@
     .empty-state p {
       color: var(--text-muted);
       font-size: 0.95rem;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .bubbles-stage {
@@ -353,8 +413,8 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: flex-start;
-      gap: 24px;
-      padding: 14px 0;
+      gap: 26px;
+      padding: 16px 0;
     }
 
     .bubble-item {
@@ -366,21 +426,30 @@
       position: relative;
       animation: bobBubble var(--bob-dur, 7s) ease-in-out infinite alternate;
       animation-delay: var(--bob-delay, 0s);
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .bubble-item:hover {
+    /* Pausa el flotado al pasar el cursor, enfocar o tocar */
+    .bubble-item:hover,
+    .bubble-item:focus-within,
+    .bubble-item:active {
       animation-play-state: paused;
     }
 
+    /* Burbujas con profundidad real y doble brillo interior */
     .bubble-card {
       width: 230px;
       height: 230px;
       border-radius: 50%;
       padding: 20px;
       background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       backdrop-filter: blur(12px);
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22), inset 0 0 22px rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.28),
+        inset 0 2px 14px rgba(255, 255, 255, 0.45),
+        inset 0 -10px 24px rgba(246, 211, 139, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -388,7 +457,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
     @keyframes bobBubble {
@@ -396,9 +465,13 @@
       100% { transform: translateY(-14px) rotate(0.8deg); }
     }
 
-    .bubble-item:hover .bubble-card {
-      transform: scale(1.06);
-      box-shadow: 0 20px 45px rgba(246, 211, 139, 0.28);
+    .bubble-item:hover .bubble-card,
+    .bubble-item:focus-within .bubble-card {
+      border-color: rgba(246, 211, 139, 0.75);
+      box-shadow:
+        0 22px 46px rgba(246, 211, 139, 0.26),
+        inset 0 2px 18px rgba(255, 255, 255, 0.58),
+        inset 0 -10px 26px rgba(246, 211, 139, 0.32);
     }
 
     .bubble-thumb {
@@ -411,10 +484,15 @@
       z-index: 0;
       pointer-events: none;
       border: 0;
-      transition: opacity 0.3s ease;
+      transition: transform 0.45s ease, opacity 0.35s ease;
     }
 
-    .bubble-item:hover .bubble-thumb { opacity: 1; }
+    /* Leve zoom solo en la foto/video al pasar el cursor */
+    .bubble-item:hover .bubble-thumb,
+    .bubble-item:focus-within .bubble-thumb {
+      opacity: 1;
+      transform: scale(1.04);
+    }
 
     .bubble-badge {
       position: absolute;
@@ -422,13 +500,13 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       color: var(--gold);
       font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
       backdrop-filter: blur(4px);
@@ -437,11 +515,11 @@
     .bubble-caption-below {
       margin-top: 10px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--gold);
       font-weight: 600;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-      line-height: 1.25;
+      line-height: 1.3;
       max-width: 100%;
     }
 
@@ -465,8 +543,8 @@
     }
 
     .bubble-snippet {
-      font-size: 0.85rem;
-      line-height: 1.35;
+      font-size: 0.86rem;
+      line-height: 1.45;
       color: #fff;
       display: -webkit-box;
       -webkit-line-clamp: 4;
@@ -481,10 +559,11 @@
       font-weight: 600;
     }
 
+    /* Más aire entre tarjetas en Galería y Muro del Recuerdo */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 26px;
     }
 
     .grid-card {
@@ -494,18 +573,19 @@
       overflow: hidden;
       backdrop-filter: blur(12px);
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
       position: relative;
     }
 
     .grid-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      border-color: rgba(246, 211, 139, 0.55);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
     }
 
     .grid-card img, .grid-card video, .grid-card iframe {
       width: 100%;
-      height: 220px;
+      height: 225px;
       object-fit: cover;
       display: block;
       border: 0;
@@ -515,35 +595,56 @@
       pointer-events: none;
     }
 
-    .grid-card-body { padding: 18px; }
+    .grid-card-body { padding: 20px 22px; }
 
     .card-relation {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
+    /* Mayor interlineado y comillas ornamentales discretas en anécdotas */
     .card-text {
-      font-size: 0.94rem;
-      line-height: 1.5;
+      font-size: 0.96rem;
+      line-height: 1.72;
       color: var(--text-main);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: -webkit-box;
       -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
+    .card-text::before {
+      content: '“';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: rgba(246, 211, 139, 0.75);
+      margin-right: 3px;
+      line-height: 0;
+    }
+
+    .card-text::after {
+      content: '”';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: rgba(246, 211, 139, 0.75);
+      margin-left: 2px;
+      line-height: 0;
+    }
+
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .btn-delete-card {
@@ -567,9 +668,38 @@
       width: 100%;
       margin-top: -20px;
       line-height: 0;
+      overflow: hidden;
+    }
+
+    /* Destello tenue en el camino del rancho */
+    .ranch-horizon::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 24%;
+      transform: translateX(-50%);
+      width: clamp(140px, 24vw, 320px);
+      height: clamp(70px, 12vw, 150px);
+      background: radial-gradient(
+        ellipse at center,
+        rgba(246, 211, 139, 0.34) 0%,
+        rgba(212, 159, 131, 0.14) 48%,
+        rgba(212, 159, 131, 0) 75%
+      );
+      filter: blur(12px);
+      pointer-events: none;
+      z-index: 2;
+      animation: horizonPulse 5.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes horizonPulse {
+      0% { opacity: 0.55; transform: translateX(-50%) scale(0.95); }
+      100% { opacity: 0.95; transform: translateX(-50%) scale(1.08); }
     }
 
     .ranch-horizon svg {
+      position: relative;
+      z-index: 3;
       width: 100%;
       height: auto;
       display: block;
@@ -584,9 +714,10 @@
       height: auto;
       pointer-events: none;
       z-index: 4;
-      filter: drop-shadow(0 0 12px rgba(246, 211, 139, 0.45));
+      filter: drop-shadow(0 0 12px rgba(246, 211, 139, 0.55));
     }
 
+    /* Botón flotante menos intrusivo al hacer scroll hacia abajo */
     .fab-share {
       position: fixed;
       left: 50%;
@@ -607,12 +738,22 @@
       font-size: 0.96rem;
       cursor: pointer;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.3s ease;
       white-space: nowrap;
       max-width: calc(100vw - 28px);
+      opacity: 1;
     }
 
-    .fab-share:hover { transform: translateX(-50%) scale(1.04); }
+    .fab-share.is-dimmed {
+      opacity: 0.42;
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    .fab-share:hover,
+    .fab-share:focus-visible {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.04);
+    }
 
     footer {
       position: relative;
@@ -655,7 +796,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 14, 24, 0.82);
+      background: rgba(10, 14, 24, 0.84);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -669,7 +810,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: calc(100dvh - 24px);
       display: grid;
       grid-template-rows: auto minmax(0, 1fr) auto;
@@ -824,40 +965,64 @@
 
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    /* Marco fotográfico cuidado en el modal */
     .detail-media {
       width: 100%;
       min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .detail-media img {
+    .photo-frame {
+      width: 100%;
+      padding: 10px 10px 12px;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.07) 0%, rgba(10, 14, 24, 0.55) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-frame img {
       width: auto;
       max-width: 100%;
-      max-height: 68dvh;
+      max-height: 64dvh;
       height: auto;
-      border-radius: 14px;
+      border-radius: 10px;
       object-fit: contain;
-      background: rgba(10, 14, 24, 0.45);
       display: block;
+    }
+
+    .photo-frame-caption {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding: 0 4px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     .detail-media video, .detail-media iframe {
       width: 100%;
       max-width: 100%;
-      max-height: 340px;
+      max-height: 360px;
       border-radius: 14px;
       object-fit: contain;
-      background: rgba(10, 14, 24, 0.45);
+      background: rgba(10, 14, 24, 0.55);
       display: block;
     }
 
     .detail-text {
-      font-size: 1rem;
-      line-height: 1.65;
+      font-size: 1.02rem;
+      line-height: 1.75;
       color: var(--text-main);
       margin-bottom: 14px;
       white-space: pre-wrap;
@@ -889,6 +1054,128 @@
     }
 
     .like-btn.liked { background: var(--gold); color: #1f1b18; }
+
+    /* Modal de Presentación Automática */
+    .slideshow-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: calc(100dvh - 24px);
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      background: radial-gradient(circle at top, #223050, #131b2e);
+      border: 1px solid rgba(246, 211, 139, 0.35);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+
+    .slideshow-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .slideshow-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f6d38b, #dfa65c);
+      transition: width 0.25s linear;
+    }
+
+    .slideshow-stage {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 280px;
+      gap: 14px;
+      animation: slideFadeIn 0.45s ease;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slideshow-stage img {
+      width: auto;
+      max-width: 100%;
+      max-height: 54dvh;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .slideshow-stage video,
+    .slideshow-stage iframe {
+      width: 100%;
+      max-width: 100%;
+      max-height: 54dvh;
+      border-radius: 14px;
+      background: #0a0e18;
+      border: 0;
+    }
+
+    .slideshow-quote {
+      max-width: 600px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      line-height: 1.55;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .slideshow-caption {
+      max-width: 620px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .slideshow-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .slide-ctrl-btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slide-ctrl-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .slide-ctrl-btn--primary {
+      background: linear-gradient(135deg, #f6d38b, #dfa65c);
+      color: #1f1b18;
+      border: none;
+    }
+
+    .slide-ctrl-btn--primary:hover {
+      color: #1f1b18;
+      filter: brightness(1.05);
+    }
 
     .toast {
       position: fixed;
@@ -927,7 +1214,7 @@
     </div>
     <h1 class="hero-name">Santos Giovanny Castro Aldaba</h1>
     <p class="hero-dates">23 de abril de 2009 — 18 de diciembre de 2026</p>
-    <p class="hero-quote">“Hoy recorres caminos infinitos entre las nubes, con el viento a favor y el recuerdo de tu sonrisa siempre vivo en el rancho.”</p>
+    <p class="hero-quote">Hoy recorres caminos infinitos entre las nubes, con el viento a favor y el recuerdo de tu sonrisa siempre vivo en el rancho.</p>
     <button type="button" class="light-btn" id="light-candle-btn">✨ Encender una luz para Giovanny</button>
     <p class="light-count"><span id="light-total">0</span> luces brillan hoy en su memoria</p>
   </header>
@@ -947,6 +1234,7 @@
     <button type="button" class="filter-btn" data-filter="photos">Galería</button>
     <button type="button" class="filter-btn" data-filter="stories">Muro del Recuerdo</button>
     <button type="button" class="filter-btn" data-filter="videos">Vive Momentos</button>
+    <button type="button" class="filter-btn filter-btn--play" id="open-slideshow-btn">▶ Presentación</button>
   </nav>
 
   <main class="memories-wrapper" id="memories-container">
@@ -1059,6 +1347,28 @@
     </div>
   </div>
 
+  <!-- Modal de Presentación Automática -->
+  <div class="modal-backdrop" id="slideshow-modal">
+    <div class="slideshow-box">
+      <div class="slideshow-progress-track">
+        <div class="slideshow-progress-bar" id="slideshow-progress-bar"></div>
+      </div>
+      <div class="modal-header">
+        <div>
+          <span class="card-relation" id="slideshow-meta">PRESENTACIÓN DE RECUERDOS</span>
+          <h2 class="modal-title" id="slideshow-author">Santos Giovanny</h2>
+        </div>
+        <button type="button" class="modal-close" id="close-slideshow-btn" aria-label="Cerrar">×</button>
+      </div>
+      <div class="slideshow-stage" id="slideshow-stage"></div>
+      <div class="slideshow-controls">
+        <button type="button" class="slide-ctrl-btn" id="slide-prev-btn">← Anterior</button>
+        <button type="button" class="slide-ctrl-btn slide-ctrl-btn--primary" id="slide-toggle-btn">⏸ Pausar</button>
+        <button type="button" class="slide-ctrl-btn" id="slide-next-btn">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box" style="max-width:420px;">
       <div class="modal-header">
@@ -1106,6 +1416,7 @@
     let activeDetailId = null;
     const likedIds = new Set(JSON.parse(localStorage.getItem('giovanny_likes') || '[]'));
 
+    // Estrellas de fondo
     const starsContainer = document.getElementById('stars-container');
     for (let i = 0; i < 65; i++) {
       const s = document.createElement('div');
@@ -1119,9 +1430,16 @@
       starsContainer.appendChild(s);
     }
 
+    // Estrellas encendidas con variación de tamaño y halo
     function addLitStarToSky() {
       const star = document.createElement('div');
       star.className = 'lit-candle-star';
+      const isLarge = Math.random() > 0.65;
+      const size = isLarge ? (Math.random() * 4 + 7) : (Math.random() * 2.5 + 4);
+      star.style.setProperty('--star-size', size.toFixed(1) + 'px');
+      star.style.setProperty('--star-glow', isLarge ? '18px' : '9px');
+      star.style.setProperty('--star-spread', isLarge ? '4px' : '2px');
+      star.style.setProperty('--star-dur', (Math.random() * 2.5 + 2.4).toFixed(1) + 's');
       star.style.left = (Math.random() * 94 + 3) + '%';
       star.style.top = (Math.random() * 52 + 4) + '%';
       star.style.animationDelay = (Math.random() * 3) + 's';
@@ -1155,6 +1473,15 @@
       t.style.display = 'block';
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 4200);
+    }
+
+    function formatMemoryDate(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (_) {
+        return '';
+      }
     }
 
     function getYouTubeId(url) {
@@ -1224,6 +1551,24 @@
       }
       return true;
     }
+
+    // Atenuar botón flotante al bajar y restaurarlo al detenerse o subir
+    (function setupFabScrollBehavior() {
+      const fab = document.getElementById('fab-share-btn');
+      let lastY = window.scrollY;
+      let stopTimer = null;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > lastY + 8 && y > 140) {
+          fab.classList.add('is-dimmed');
+        } else if (y < lastY - 6 || y <= 140) {
+          fab.classList.remove('is-dimmed');
+        }
+        lastY = y;
+        clearTimeout(stopTimer);
+        stopTimer = setTimeout(() => fab.classList.remove('is-dimmed'), 900);
+      }, { passive: true });
+    })();
 
     async function loadLightsCount() {
       if (!supabaseClient) return;
@@ -1324,7 +1669,7 @@
                 : `<video class="bubble-thumb" src="${escapeHtml(m.video_url)}" autoplay muted loop playsinline preload="metadata"></video>`;
             }
             return `
-              <div class="bubble-item" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
+              <div class="bubble-item" tabindex="0" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
                 <div class="bubble-card">
                   <span class="bubble-badge">${typeLabel}</span>
                   ${mediaEl}
@@ -1335,7 +1680,7 @@
           }
 
           return `
-            <div class="bubble-item" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
+            <div class="bubble-item" tabindex="0" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
               <div class="bubble-card">
                 <div class="bubble-overlay">
                   <div class="bubble-tag">${typeLabel}</div>
@@ -1388,9 +1733,9 @@
       if (card) openDetailModal(card.dataset.id);
     });
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentFilter = btn.dataset.filter;
         renderMemories();
@@ -1431,6 +1776,196 @@
       showToast('✨ Tu luz quedó encendida en el cielo por Giovanny');
     });
 
+    // =====================================================
+    // PRESENTACIÓN AUTOMÁTICA (VER TODO EN MOVIMIENTO)
+    // =====================================================
+    const slideshowModal = document.getElementById('slideshow-modal');
+    const slideshowStage = document.getElementById('slideshow-stage');
+    const slideshowMeta = document.getElementById('slideshow-meta');
+    const slideshowAuthor = document.getElementById('slideshow-author');
+    const slideshowProgress = document.getElementById('slideshow-progress-bar');
+    const slideToggleBtn = document.getElementById('slide-toggle-btn');
+
+    let slides = [];
+    let slideIndex = 0;
+    let slideshowPaused = false;
+    let slideTimer = null;
+
+    function buildSlides() {
+      const list = [];
+      memories.forEach(m => {
+        const photos = parseMemoryPhotos(m);
+        const cleanText = getCleanMemoryText(m);
+        const dateLabel = formatMemoryDate(m.created_at);
+
+        photos.forEach((url, idx) => {
+          list.push({
+            type: 'photo',
+            url,
+            author: m.author,
+            relation: m.relation,
+            text: idx === 0 ? cleanText : '',
+            date: dateLabel
+          });
+        });
+
+        if (m.video_url) {
+          list.push({
+            type: 'video',
+            url: m.video_url,
+            author: m.author,
+            relation: m.relation,
+            text: photos.length === 0 ? cleanText : '',
+            date: dateLabel
+          });
+        }
+
+        if (photos.length === 0 && !m.video_url && cleanText) {
+          list.push({
+            type: 'text',
+            author: m.author,
+            relation: m.relation,
+            text: cleanText,
+            date: dateLabel
+          });
+        }
+      });
+      return list;
+    }
+
+    function clearSlideTimer() {
+      if (slideTimer) {
+        clearTimeout(slideTimer);
+        slideTimer = null;
+      }
+    }
+
+    function scheduleNextSlide(ms) {
+      clearSlideTimer();
+      if (slideshowPaused || slides.length <= 1) return;
+      slideTimer = setTimeout(() => {
+        slideIndex = (slideIndex + 1) % slides.length;
+        renderCurrentSlide();
+      }, ms);
+    }
+
+    function renderCurrentSlide() {
+      clearSlideTimer();
+      if (!slides.length) return;
+      const item = slides[slideIndex];
+      const pct = ((slideIndex + 1) / slides.length) * 100;
+      slideshowProgress.style.width = pct + '%';
+
+      const datePart = item.date ? ` · ${item.date}` : '';
+      slideshowMeta.textContent = `${item.relation} · ${slideIndex + 1} / ${slides.length}${datePart}`;
+      slideshowAuthor.textContent = item.author;
+
+      // Reinicia animación suave
+      slideshowStage.style.animation = 'none';
+      void slideshowStage.offsetWidth;
+      slideshowStage.style.animation = '';
+
+      if (item.type === 'photo') {
+        slideshowStage.innerHTML = `
+          <img src="${escapeHtml(item.url)}" alt="Recuerdo de ${escapeHtml(item.author)}" />
+          ${item.text ? `<p class="slideshow-caption">${escapeHtml(item.text)}</p>` : ''}
+        `;
+        scheduleNextSlide(6500);
+      } else if (item.type === 'video') {
+        const yt = getYouTubeEmbed(item.url, false);
+        if (yt) {
+          slideshowStage.innerHTML = `
+            <iframe src="${yt}" style="height:320px;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            ${item.text ? `<p class="slideshow-caption">${escapeHtml(item.text)}</p>` : ''}
+          `;
+          scheduleNextSlide(20000);
+        } else {
+          slideshowStage.innerHTML = `
+            <video id="slideshow-video-el" src="${escapeHtml(item.url)}" controls autoplay playsinline preload="metadata"></video>
+            ${item.text ? `<p class="slideshow-caption">${escapeHtml(item.text)}</p>` : ''}
+          `;
+          const vid = document.getElementById('slideshow-video-el');
+          if (vid) {
+            vid.addEventListener('ended', () => {
+              if (!slideshowPaused) {
+                slideIndex = (slideIndex + 1) % slides.length;
+                renderCurrentSlide();
+              }
+            });
+            vid.addEventListener('error', () => scheduleNextSlide(4000));
+            const playPromise = vid.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {
+                vid.muted = true;
+                vid.play().catch(() => {});
+              });
+            }
+          }
+        }
+      } else {
+        slideshowStage.innerHTML = `<p class="slideshow-quote">“${escapeHtml(item.text)}”</p>`;
+        scheduleNextSlide(7000);
+      }
+    }
+
+    function openSlideshow() {
+      slides = buildSlides();
+      if (slides.length === 0) {
+        showToast('Aún no hay recuerdos para reproducir.');
+        return;
+      }
+      slideIndex = 0;
+      slideshowPaused = false;
+      slideToggleBtn.textContent = '⏸ Pausar';
+      slideshowModal.classList.add('open');
+      syncBodyModalLock();
+      renderCurrentSlide();
+    }
+
+    function closeSlideshow() {
+      clearSlideTimer();
+      slideshowModal.classList.remove('open');
+      slideshowStage.innerHTML = '';
+      syncBodyModalLock();
+    }
+
+    document.getElementById('open-slideshow-btn').addEventListener('click', openSlideshow);
+    document.getElementById('close-slideshow-btn').addEventListener('click', closeSlideshow);
+    slideshowModal.addEventListener('click', (e) => {
+      if (e.target === slideshowModal) closeSlideshow();
+    });
+
+    document.getElementById('slide-prev-btn').addEventListener('click', () => {
+      if (!slides.length) return;
+      slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+      renderCurrentSlide();
+    });
+
+    document.getElementById('slide-next-btn').addEventListener('click', () => {
+      if (!slides.length) return;
+      slideIndex = (slideIndex + 1) % slides.length;
+      renderCurrentSlide();
+    });
+
+    slideToggleBtn.addEventListener('click', () => {
+      slideshowPaused = !slideshowPaused;
+      slideToggleBtn.textContent = slideshowPaused ? '▶ Reanudar' : '⏸ Pausar';
+      const vid = document.getElementById('slideshow-video-el');
+      if (slideshowPaused) {
+        clearSlideTimer();
+        if (vid && !vid.paused) vid.pause();
+      } else {
+        if (vid) {
+          vid.play().catch(() => {});
+        } else {
+          scheduleNextSlide(4500);
+        }
+      }
+    });
+
+    // =====================================================
+    // MODAL COMPARTIR
+    // =====================================================
     const shareModal = document.getElementById('share-modal');
     document.getElementById('fab-share-btn').addEventListener('click', () => {
       shareModal.classList.add('open');
@@ -1566,6 +2101,9 @@
       }
     });
 
+    // =====================================================
+    // MODAL DETALLE CON MARCO FOTOGRÁFICO
+    // =====================================================
     const detailModal = document.getElementById('detail-modal');
     function openDetailModal(id) {
       const m = memories.find(item => String(item.id) === String(id));
@@ -1573,10 +2111,19 @@
       activeDetailId = m.id;
 
       const photos = parseMemoryPhotos(m);
+      const dateStr = formatMemoryDate(m.created_at);
       const media = document.getElementById('detail-media');
       media.innerHTML = '';
-      photos.forEach(url => {
-        media.innerHTML += `<img src="${escapeHtml(url)}" alt="Foto de ${escapeHtml(m.author)}" />`;
+      photos.forEach((url, idx) => {
+        const counter = photos.length > 1 ? `Foto ${idx + 1} / ${photos.length}` : 'Fotografía';
+        media.innerHTML += `
+          <figure class="photo-frame">
+            <img src="${escapeHtml(url)}" alt="Foto de ${escapeHtml(m.author)}" />
+            <figcaption class="photo-frame-caption">
+              <span>${counter}</span>
+              <span>${escapeHtml(dateStr)}</span>
+            </figcaption>
+          </figure>`;
       });
       if (m.video_url) {
         const yt = getYouTubeEmbed(m.video_url, false);
@@ -1634,6 +2181,9 @@
       }
     });
 
+    // =====================================================
+    // MODO ADMIN
+    // =====================================================
     const adminModal = document.getElementById('admin-modal');
     function updateAdminUI() {
       const btn = document.getElementById('admin-toggle-btn');
@@ -1696,6 +2246,19 @@
       showToast('Recuerdo eliminado');
       await fetchMemories();
     }
+
+    // Atajos de teclado (Esc y flechas en presentación)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (slideshowModal.classList.contains('open')) closeSlideshow();
+        else if (detailModal.classList.contains('open')) closeDetailModal();
+        else if (shareModal.classList.contains('open')) { shareModal.classList.remove('open'); syncBodyModalLock(); }
+        else if (adminModal.classList.contains('open')) { adminModal.classList.remove('open'); syncBodyModalLock(); }
+      } else if (slideshowModal.classList.contains('open')) {
+        if (e.key === 'ArrowRight') document.getElementById('slide-next-btn').click();
+        else if (e.key === 'ArrowLeft') document.getElementById('slide-prev-btn').click();
+      }
+    });
 
     loadInitialData();
   </script>
