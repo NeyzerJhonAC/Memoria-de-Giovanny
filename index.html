@@ -825,15 +825,29 @@
 
     .detail-media {
       display: grid;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
+      justify-items: center;
     }
 
-    .detail-media img, .detail-media video, .detail-media iframe {
+    .detail-media img {
+      width: auto;
+      max-width: 100%;
+      max-height: 70dvh;
+      height: auto;
+      border-radius: 14px;
+      object-fit: contain;
+      background: rgba(10, 14, 24, 0.45);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .detail-media video, .detail-media iframe {
       width: 100%;
       max-height: 340px;
       border-radius: 14px;
-      object-fit: cover;
+      object-fit: contain;
+      background: rgba(10, 14, 24, 0.45);
       display: block;
     }
 
