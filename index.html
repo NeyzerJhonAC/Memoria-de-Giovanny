@@ -361,7 +361,7 @@
       width: 230px;
       min-height: 230px;
       border-radius: 50%;
-      padding: 22px;
+      padding: 20px;
       background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
       border: 1px solid rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(12px);
@@ -396,12 +396,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.72;
+      opacity: 0.92;
       z-index: 0;
+      pointer-events: none;
+      border: 0;
       transition: opacity 0.3s ease;
     }
 
-    .bubble-card:hover .bubble-thumb { opacity: 0.9; }
+    .bubble-card:hover .bubble-thumb { opacity: 1; }
 
     .bubble-overlay {
       position: relative;
@@ -413,6 +415,12 @@
       max-width: 94%;
     }
 
+    .bubble-overlay--compact {
+      margin-top: auto;
+      padding: 6px 12px;
+      background: rgba(15, 23, 42, 0.58);
+    }
+
     .bubble-tag {
       font-size: 0.68rem;
       text-transform: uppercase;
@@ -420,6 +428,10 @@
       color: var(--gold);
       font-weight: 700;
       margin-bottom: 4px;
+    }
+
+    .bubble-overlay--compact .bubble-tag {
+      margin-bottom: 2px;
     }
 
     .bubble-snippet {
@@ -437,6 +449,10 @@
       color: var(--gold);
       margin-top: 6px;
       font-weight: 600;
+    }
+
+    .bubble-overlay--compact .bubble-author {
+      margin-top: 2px;
     }
 
     .cards-grid {
@@ -461,11 +477,16 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
     }
 
-    .grid-card img, .grid-card video {
+    .grid-card img, .grid-card video, .grid-card iframe {
       width: 100%;
       height: 220px;
       object-fit: cover;
       display: block;
+      border: 0;
+    }
+
+    .grid-card video, .grid-card iframe {
+      pointer-events: none;
     }
 
     .grid-card-body { padding: 18px; }
@@ -1078,10 +1099,19 @@
       window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 4200);
     }
 
-    function getYouTubeEmbed(url) {
+    function getYouTubeId(url) {
       if (!url) return null;
       const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      return match ? 'https://www.youtube.com/embed/' + match[1] : null;
+      return match ? match[1] : null;
+    }
+
+    function getYouTubeEmbed(url, mutedPreview = false) {
+      const id = getYouTubeId(url);
+      if (!id) return null;
+      if (mutedPreview) {
+        return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1`;
+      }
+      return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
     }
 
     function escapeHtml(str) {
@@ -1207,14 +1237,23 @@
           const typeLabel = m.video_url
             ? '🎬 Video'
             : (photos.length > 1 ? `📸 ${photos.length} fotos` : (photos.length === 1 ? '📸 Foto' : '💌 Recuerdo'));
-          const bg = photos[0] ? `<img class="bubble-thumb" src="${escapeHtml(photos[0])}" alt="Recuerdo de ${escapeHtml(m.author)}" />` : '';
-          const snippet = m.text ? escapeHtml(m.text) : (m.video_url ? 'Haz clic para ver este video' : 'Haz clic para ver las fotos');
+          const snippet = m.text ? escapeHtml(m.text) : '';
+          let bg = '';
+          if (photos[0]) {
+            bg = `<img class="bubble-thumb" src="${escapeHtml(photos[0])}" alt="Recuerdo de ${escapeHtml(m.author)}" />`;
+          } else if (m.video_url) {
+            const ytMuted = getYouTubeEmbed(m.video_url, true);
+            bg = ytMuted
+              ? `<iframe class="bubble-thumb" src="${ytMuted}" allow="autoplay; encrypted-media" loading="lazy"></iframe>`
+              : `<video class="bubble-thumb" src="${escapeHtml(m.video_url)}" autoplay muted loop playsinline preload="metadata"></video>`;
+          }
+          const isCompact = !snippet && (photos.length > 0 || Boolean(m.video_url));
           return `
             <div class="bubble-card" data-id="${m.id}" style="--bob-dur:${dur}s;--bob-delay:${delay}s;">
               ${bg}
-              <div class="bubble-overlay">
+              <div class="bubble-overlay ${isCompact ? 'bubble-overlay--compact' : ''}">
                 <div class="bubble-tag">${typeLabel}</div>
-                <div class="bubble-snippet">${snippet}</div>
+                ${snippet ? `<div class="bubble-snippet">${snippet}</div>` : ''}
                 <div class="bubble-author">${escapeHtml(m.author)} · ${escapeHtml(m.relation)}</div>
               </div>
               ${isAdmin ? `<button type="button" class="btn-delete-card" data-del="${m.id}">✕</button>` : ''}
@@ -1228,10 +1267,10 @@
             const extraBadge = photos.length > 1 ? `<span class="btn-delete-card" style="background:rgba(15,23,42,0.82);right:auto;left:10px;">+${photos.length - 1} fotos</span>` : '';
             mediaHtml = `${extraBadge}<img src="${escapeHtml(photos[0])}" alt="Foto compartida por ${escapeHtml(m.author)}" />`;
           } else if (m.video_url) {
-            const yt = getYouTubeEmbed(m.video_url);
-            mediaHtml = yt
-              ? `<iframe src="${yt}" style="width:100%;height:220px;border:0;" allowfullscreen></iframe>`
-              : `<video src="${escapeHtml(m.video_url)}" controls playsinline preload="metadata"></video>`;
+            const ytMuted = getYouTubeEmbed(m.video_url, true);
+            mediaHtml = ytMuted
+              ? `<iframe src="${ytMuted}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`
+              : `<video src="${escapeHtml(m.video_url)}" autoplay muted loop playsinline preload="metadata"></video>`;
           }
           return `
             <article class="grid-card" data-id="${m.id}">
@@ -1410,7 +1449,6 @@
           photo_urls: photoUrls.length > 0 ? photoUrls : null
         }]);
 
-        // Compatibilidad si la tabla aún no tiene columna photo_urls
         if (error && /photo_urls/i.test(error.message || '')) {
           const fallbackText = photoUrls.length > 1
             ? `${text ? text + '\n\n' : ''}[Fotos extra: ${photoUrls.slice(1).join(' , ')}]`
@@ -1453,10 +1491,10 @@
         media.innerHTML += `<img src="${escapeHtml(url)}" alt="Foto de ${escapeHtml(m.author)}" />`;
       });
       if (m.video_url) {
-        const yt = getYouTubeEmbed(m.video_url);
+        const yt = getYouTubeEmbed(m.video_url, false);
         media.innerHTML += yt
-          ? `<iframe src="${yt}" style="height:315px;border:0;" allowfullscreen></iframe>`
-          : `<video src="${escapeHtml(m.video_url)}" controls playsinline preload="metadata"></video>`;
+          ? `<iframe src="${yt}" style="height:315px;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+          : `<video src="${escapeHtml(m.video_url)}" controls autoplay playsinline preload="metadata"></video>`;
       }
 
       document.getElementById('detail-relation').textContent = m.relation;
